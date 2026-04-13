@@ -47,6 +47,7 @@ import SchoolSetting from "../modules/admin/school-setting/SchoolSetting.jsx";
 import ExamAndResultsParentPage from "../modules/parent/results/ExamAndResultsParentPage.jsx";
 import StdExamAndResults from "../modules/student/exams/StdExamAndResults.jsx";
 import AdminProfile from "../modules/admin/profile/AdminProfile.jsx";
+import AssignmentReportPage from "../modules/staff/assignments/AssignmentReportPage.jsx";
 
 //staff imports
 const StaffDashboard = lazy(
@@ -227,6 +228,8 @@ const AppRoutes = () => {
             <Route path="assignments" element={<AssignmentsPage />} />
             <Route path="assignments/:id/submissions" element={<AssignmentSubmission />} />
             <Route path="attendance-records" element={<TeacherAttendanceRecords />} />
+            {/* /staff/assignments/${id}/report */}
+            <Route path="assignments/:id/report" element={<AssignmentReportPage />} />
             <Route path="exams" element={<StudentMarksByStaffPage />} />
             <Route path='exams/marks' element={<GiveExamMarkorUpload />} />
             <Route path="profile" element={<TeacherProfile />} />

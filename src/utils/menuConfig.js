@@ -197,6 +197,6 @@ export const MENU_CONFIG = {
         // { id: "par-achievements", name: "Achievements", path: "achievements", icon: Star, section: "personal" },
         // { id: "par-notices", name: "Notice Board", path: "notices", icon: Megaphone, section: "personal", badge: 2 },
         // { id: "par-messages", name: "Messages", path: "messages", icon: MessageSquare, section: "personal", badge: 1 },
-        { id: "par-profile", name: "My Profile", path: "profile", icon: UserCircle, section: "personal" },
+        // { id: "par-profile", name: "My Profile", path: "profile", icon: UserCircle, section: "personal" },
     ],
 };

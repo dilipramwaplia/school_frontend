@@ -107,12 +107,12 @@ export default function TimetableForm({
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                    <tbody className="divide-y divide-gray-200">
                         {DAYS.map((day) => {
                             const dayEntries = getEntriesByDay(day);
                             return (
-                                <tr key={day} className="hover:bg-gray-50 dark:hover:bg-gray-800">
-                                    <td className="px-4 py-3 text-sm font-medium text-gray-900 ">
+                                <tr key={day} className="hover:bg-gray-50">
+                                    <td className="px-4 py-3 text-sm font-medium  ">
                                         {day}
                                     </td>
                                     {dayEntries.map((entry) => {

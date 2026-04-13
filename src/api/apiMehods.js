@@ -528,7 +528,10 @@ export const verifySubscription = async (data) => {
 // TEACHER_ASSIGNMENT_SUBMISSIONS
 export const getTeacherAssignmentSubmissions = async (params) => {
     const url = apiPaths.teacher.TEACHER_ASSIGNMENT_SUBMISSIONS;
-    return await api.get(url);
+    const { assignmentId } = params;
+    console.log('submmison id', assignmentId)
+    const fullUrl = `${url}?assignmentId=${assignmentId}`;
+    return await api.get(fullUrl);
 }
 
 export const giveFeedbackOnSubmission = async (data) => {
@@ -552,6 +555,12 @@ export const getTeacherAttendance = async (params) => {
     const url = `/api/attendance/teacher${queryParams.toString() ? `?${queryParams.toString()}` : ""}`;
     return await api.get(url);
 };
+
+// ASSIGNMENTS_REPORT
+
+export const getAssignmentsReport = async (params) => {
+    return await api.get(apiPaths.teacher.ASSIGNMENTS_REPORT);
+}
 
 // Get Student Attendance
 export const getStudentAttendance = async (params) => {
@@ -662,8 +671,8 @@ export const getClassSecSub = async () => {
 
 
 
-export const teacherCheckIn = () => {
-    return api.post(apiPaths.teacher.TEACHER_CHECK_IN);
+export const teacherCheckIn = (params) => {
+    return api.post(apiPaths.teacher.TEACHER_CHECK_IN, params);
 };
 
 export const teacherCheckOut = () => {

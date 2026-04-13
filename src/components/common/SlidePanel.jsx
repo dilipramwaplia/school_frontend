@@ -42,6 +42,7 @@ export default function SlidePanel({ open, onClose, title, subtitle, children, w
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
+                        style={{ maxWidth: width }}
                     >
                         {/* Header - minimal */}
                         <div className="flex items-center justify-between border-l px-5 py-4 border-b border-border flex-shrink-0">

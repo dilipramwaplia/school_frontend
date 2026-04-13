@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Plus, BookOpen, Eye, Edit3, Trash2, UploadCloud, FileText, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import DataTable from "../../../components/common/ReusableTable";
@@ -14,7 +14,7 @@ import {
 import { showError, showSuccess } from "../../../utils/toast";
 import Input from "../../../components/common/Input";
 import Textarea from "../../../components/common/Textarea";
-
+import { useUser } from "../../../hooks/useUser";
 const PANEL_MODE = { ADD: "add", EDIT: "edit", VIEW: "view" };
 
 function AssignmentForm({ defaultValues, onSubmit, loading, mode, metaData }) {
@@ -59,7 +59,6 @@ function AssignmentForm({ defaultValues, onSubmit, loading, mode, metaData }) {
         if (values.file) {
             formData.append('file', values.file);
         }
-
         onSubmit(formData);
     };
 
@@ -159,10 +158,46 @@ export default function AssignmentsPage() {
     const [search, setSearch] = useState("");
     const [panel, setPanel] = useState({ open: false, mode: null, row: null });
     const navigate = useNavigate();
+    const { user } = useUser();
+    const [sectionId, setSectionId] = useState(null);
+    const [classId, setClassId] = useState(null);
+
+
+    useEffect(() => {
+        if (user?.data) {
+            const classTeacherOf = user?.data?.classTeacherOf;
+            let teacherSectionId = null;
+            let teacherClassId = null;
+
+            if (classTeacherOf && classTeacherOf.length > 0) {
+                teacherSectionId = classTeacherOf[0]._id;
+                teacherClassId = classTeacherOf[0].class?._id || classTeacherOf[0].classId;
+            }
+
+            if (!teacherSectionId) {
+                teacherSectionId = localStorage.getItem('teacherSectionId');
+            }
+
+            if (!teacherClassId) {
+                teacherClassId = localStorage.getItem('teacherClassId');
+            }
+
+            if (teacherSectionId && teacherClassId) {
+                setSectionId(teacherSectionId);
+                setClassId(teacherClassId);
+                // Optionally save to localStorage for future use
+                localStorage.setItem('teacherSectionId', teacherSectionId);
+                localStorage.setItem('teacherClassId', teacherClassId);
+            } else {
+                console.warn("Missing IDs:", { teacherSectionId, teacherClassId });
+                // showError("Teacher section or class ID not found.");
+            }
+        }
+    }, [user]); // Only depend on user, not on nested properties
 
     // Get teacher/section ID from localStorage or context
-    const sectionId = localStorage.getItem('teacherSectionId') || '69ce4ef9b99f96284e262cb5';
-    const classId = localStorage.getItem('teacherClassId') || '69ce4ef9b99f96284e262cb3';
+    // const sectionId = localStorage.getItem('teacherSectionId') || '69ce4ef9b99f96284e262cb5';
+    // const classId = localStorage.getItem('teacherClassId') || '69ce4ef9b99f96284e262cb3';
 
     const { data: apiResponse, isLoading, refetch } = getAssignmentsQuery({
         sectionId: sectionId, // Make sure your hook accepts sectionId

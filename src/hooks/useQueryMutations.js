@@ -144,6 +144,7 @@ import {
     getAdminProfile,
     getExamResultsOfStudents,
     getSectionById,
+    getAssignmentsReport,
 } from "../api/apiMehods";
 import useAppMutation from "./useAppMutation";
 import { QUERY_KEYS } from "../services/queryKeys";
@@ -525,10 +526,6 @@ export const getStaffList = ({ page, searchTerm, statusFilter }) => {
 
 //admin queries & mutations 
 
-//admin
-
-// Add these to your existing useQueryMutations.js file
-
 // ✅ Get Teacher Attendance Query
 export const getTeacherAttendanceQuery = (params, enabled = true) => {
     const { teacherId, startDate, endDate } = params;
@@ -539,6 +536,13 @@ export const getTeacherAttendanceQuery = (params, enabled = true) => {
     });
 };
 
+export const getAssignmentsReportQuery = (assignmentId) => {
+    return useAppQuery({
+        queryKey: ["assignmentsReport", assignmentId],
+        apiCall: () => getAssignmentsReport({ assignmentId }),
+        enabled: !!assignmentId,
+    });
+};
 
 
 
@@ -561,28 +565,28 @@ export const useStaffSalaryDetails = (staffId) => {
 };
 
 export const examResultsOfStudentsMutation = ({
-  examId,
-  classId,
-  sectionId,
-  page,
-  limit,
-  search,
+    examId,
+    classId,
+    sectionId,
+    page,
+    limit,
+    search,
 }) => {
-  return useQuery({
-    queryKey: ["examResults", examId, classId, sectionId, page, limit, search],
+    return useQuery({
+        queryKey: ["examResults", examId, classId, sectionId, page, limit, search],
 
-    queryFn: () =>
-      getExamResultsOfStudents({
-        examId,
-        classId,
-        sectionId,
-        page,
-        limit,
-        search,
-      }),
+        queryFn: () =>
+            getExamResultsOfStudents({
+                examId,
+                classId,
+                sectionId,
+                page,
+                limit,
+                search,
+            }),
 
-    enabled: !!examId && !!classId,
-  });
+        enabled: !!examId && !!classId,
+    });
 };
 // ✅ Get Student Attendance Query
 export const getStudentAttendanceQuery = (params, enabled = true) => {

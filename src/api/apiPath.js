@@ -57,6 +57,7 @@ export const apiPaths = {
         TEACHER_CHECK_OUT: '/api/attendance/teacher/checkout',
         TEACHER_PROFILE: '/api/staff/teacher',
         TEACHER_ASSIGNMENT_SUBMISSIONS: '/api/teacher/assignment&notes/teacher/submissions',
+        // /api/teacher/assignment&notes/teacher/submissions?submissionId=69d761f47a76cf3147ecfd80
         TEACHER_ASSIGNMENT_FEEDBACK: '/api/teacher/assignment&notes/feedback/{submissionId}',
         TEACHER_IN_OUT_TIMES: '/api/attendance/teacher?teacherId={teacherId}',
 
@@ -69,6 +70,7 @@ export const apiPaths = {
         TEACHER_GET_MARKS: '/api/teacher/exams/marks',
         TEACHER_MARKS_TEMPLATE: '/api/teacher/exams/marks/template',
         TEACHER_BULK_UPLOAD_MARKS: '/api/teacher/exams/marks/bulk-upload',
+        ASSIGNMENTS_REPORT: "/api/teacher/assignment&notes/submission-report"
 
 
     },
@@ -151,8 +153,8 @@ export const apiPaths = {
         USERS_LIST: '/api/user/list-users',
         GENERATE_STAFF_SALARY: '/api/staff/salary/generate',
 
-        ADMIN_PROFILE:'/api/user/profile',
-        SECTIONS_LISTBYID:'/api/admin/sections/by-class',
+        ADMIN_PROFILE: '/api/user/profile',
+        SECTIONS_LISTBYID: '/api/admin/sections/by-class',
 
 
     }

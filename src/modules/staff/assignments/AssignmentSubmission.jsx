@@ -3,7 +3,8 @@ import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
     FileText, Download, MessageSquare, Star, CheckCircle, Clock,
-    AlertCircle, Send, ArrowLeft, Eye, RefreshCw
+    AlertCircle, Send, ArrowLeft, Eye, RefreshCw,
+    ReceiptPoundSterling
 } from "lucide-react";
 import Button from "../../../components/common/Button";
 import DataTable from "../../../components/common/ReusableTable";
@@ -123,6 +124,7 @@ export default function AssignmentSubmissions() {
     const [selectedSubmission, setSelectedSubmission] = useState(null);
     const [isPanelOpen, setIsPanelOpen] = useState(false);
 
+
     // Fetch submissions for this assignment
     const { data: submissionsData, isLoading, refetch } = getStudentSubmissionsQuery(id);
     const giveFeedbackMutation = giveFeedbackOnSubmissionMutation();
@@ -188,6 +190,10 @@ export default function AssignmentSubmissions() {
     };
 
     const stats = getSubmissionStats();
+
+    const handleSeeReport = () => {
+        navigate(`/staff/assignments/${id}/report`);
+    };
 
     // Define columns for DataTable
     const COLUMNS = [
@@ -290,10 +296,16 @@ export default function AssignmentSubmissions() {
                         <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
                         <span className="font-medium">Back to Assignments</span>
                     </button>
-                    <Button onClick={() => refetch()} variant="outline" size="sm" className="gap-2">
-                        <RefreshCw size={14} />
-                        Refresh
-                    </Button>
+                    <div className="flex gap-3">
+                        <Button onClick={() => refetch()} variant="outline" size="sm" className="gap-2">
+                            <RefreshCw size={14} />
+                            Refresh
+                        </Button>
+                        <Button onClick={handleSeeReport} variant="outline" size="sm" className="gap-2">
+                            <FileText size={14} />
+                            See Report
+                        </Button>
+                    </div>
                 </div>
 
                 {/* Assignment Header */}

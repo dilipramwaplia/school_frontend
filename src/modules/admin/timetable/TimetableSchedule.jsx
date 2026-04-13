@@ -314,6 +314,7 @@ export default function TimetableSchedule() {
                 onClose={() => setIsOpen(false)}
                 title={existingTimetable ? "Edit Timetable" : "Create Timetable"}
                 size="large"
+                width='70vw'
             >
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
                     <TimetableForm
