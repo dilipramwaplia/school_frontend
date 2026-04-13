@@ -225,7 +225,9 @@ export function BaseNavbar({ onMenuClick }) {
 
                     {/* ── RIGHT: Icons only ── */}
                     <div className="flex items-center lg:gap-6 flex-shrink-0">
-                        <TeacherCheckInOUt />
+                        {localStorage.getItem('role') === 'STAFF' &&
+                            <TeacherCheckInOUt />
+                        }
 
                         {/* Mobile search toggle */}
                         {!searchOpen && (

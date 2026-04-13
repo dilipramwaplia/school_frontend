@@ -193,7 +193,9 @@ export default function AssignmentsPage() {
                 // showError("Teacher section or class ID not found.");
             }
         }
-    }, [user]); // Only depend on user, not on nested properties
+    }, [user]); 
+    
+    // Only depend on user, not on nested properties
 
     // Get teacher/section ID from localStorage or context
     // const sectionId = localStorage.getItem('teacherSectionId') || '69ce4ef9b99f96284e262cb5';

@@ -11,6 +11,7 @@ import {
 } from "../../../hooks/useQueryMutations";
 import { showSuccess, showError } from "../../../utils/toast";
 import { useDebounce } from "../../../hooks/useDebounce";
+import { useUser } from "../../../hooks/useUser";
 
 const ATTENDANCE_STATUS = {
     PRESENT: "present",
@@ -31,6 +32,9 @@ export default function StudentAttendancePage() {
     const [limit, setLimit] = useState(100);
     const [search, setSearch] = useState("");
     const debouncedSearch = useDebounce(search, 500);
+    const [classId, setClassId] = useState('');
+    const [sectionId, setSectionId] = useState()
+    const [teacherId, setTeacherId] = useState('')
 
     // Modal States
     const [showStudentModal, setShowStudentModal] = useState(false);
@@ -40,10 +44,50 @@ export default function StudentAttendancePage() {
         endDate: new Date().toISOString().split('T')[0]
     });
 
+    const { user } = useUser()
     // IDs
-    const classId = "69d4c8429a9888c1ee9f91f7";
-    const sectionId = "69d4c8429a9888c1ee9f91f9";
-    const teacherId = "69d4cade9a9888c1ee9f9376";
+    // 69dcd4544ba853010a2a0e6b
+    // const classId = "69dcd4544ba853010a2a0e69";
+    // const sectionId = "69dcd4544ba853010a2a0e6b";
+    // const teacherId = "69dcd5444ba853010a2a0f5a";
+
+
+    useEffect(() => {
+        if (user?.data) {
+            const classTeacherOf = user?.data?.classTeacherOf;
+            const isTeacher = user?.data.user?._id;
+            let teacherSectionId = null;
+            let teacherClassId = null;
+
+            if (classTeacherOf && classTeacherOf.length > 0) {
+                teacherSectionId = classTeacherOf[0]._id;
+                teacherClassId = classTeacherOf[0].class?._id || classTeacherOf[0].classId;
+            }
+
+            if (isTeacher) {
+                setTeacherId(isTeacher);
+            }
+
+            if (!teacherSectionId) {
+                teacherSectionId = localStorage.getItem('teacherSectionId');
+            }
+
+            if (!teacherClassId) {
+                teacherClassId = localStorage.getItem('teacherClassId');
+            }
+
+            if (teacherSectionId && teacherClassId) {
+                setSectionId(teacherSectionId);
+                setClassId(teacherClassId);
+                // Optionally save to localStorage for future use
+                localStorage.setItem('teacherSectionId', teacherSectionId);
+                localStorage.setItem('teacherClassId', teacherClassId);
+            } else {
+                console.warn("Missing IDs:", { teacherSectionId, teacherClassId });
+                // showError("Teacher section or class ID not found.");
+            }
+        }
+    }, [user]);
 
     // 2. Data Fetching
     const { data: apiResponse, isLoading: loadingStudents } = fetchstudentListQuery({

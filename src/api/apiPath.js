@@ -6,6 +6,7 @@ export const apiPaths = {
         login: "/api/user/login",
         me: "/api/user/me",
     },
+
     students: {
         list: "/api/student",
         create: "/students",
@@ -22,6 +23,7 @@ export const apiPaths = {
         EXAM_RESULTS: "/api/student/results",
 
     },
+
     parent: {
         MY_CHILDREN: "/api/parent/my-children",
         MY_PROFILE: "/api/parent",
@@ -29,8 +31,8 @@ export const apiPaths = {
         EXAM_RESULTS: "/api/parent/results",
 
     },
+
     teacher: {
-        // list: "/teachers",
         create: "/teachers",
         teachersList: "/teachers",
         createTeacher: "/create/teacher",
@@ -91,6 +93,7 @@ export const apiPaths = {
         UPDATE_ROLE: '/api/super-admin/role/{id}',
         DASHBOARD: '/api/super-admin/dashboard',
     },
+    
     admin: {
 
         ADD_SUBJECT: '/api/admin/subject/reg',
