@@ -25,7 +25,7 @@ export const apiPaths = {
     parent: {
         MY_CHILDREN: "/api/parent/my-children",
         MY_PROFILE: "/api/parent",
-        PAYMENTS: "/api/parent/payments",
+        PAYMENTS: "/api/parent/my-children-fees",
         EXAM_RESULTS: "/api/parent/results",
 
     },
@@ -151,8 +151,8 @@ export const apiPaths = {
         USERS_LIST: '/api/user/list-users',
         GENERATE_STAFF_SALARY: '/api/staff/salary/generate',
 
-        ADMIN_PROFILE:'/api/user/profile',
-        SECTIONS_LISTBYID:'/api/admin/sections/by-class',
+        ADMIN_PROFILE: '/api/user/profile',
+        SECTIONS_LISTBYID: '/api/admin/sections/by-class',
 
 
     }

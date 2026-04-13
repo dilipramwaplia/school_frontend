@@ -120,16 +120,8 @@ export default function ExamResults() {
 
             {/* HEADER */}
             <div className="flex items-center gap-4 mb-6">
-<<<<<<< HEAD
-                <button
-                    onClick={() => navigate("/school-admin/exams")}
-                    className="text-gray-600 hover: "
-                >
-                    <ArrowLeft size={24} />
-=======
                 <button onClick={() => navigate("/school-admin/exams")}>
                     <ArrowLeft size={22} />
->>>>>>> 25b916465205d6070648040701a14dcd2d2c9d57
                 </button>
 
                 <h1 className="text-xl font-semibold">
@@ -137,31 +129,7 @@ export default function ExamResults() {
                 </h1>
             </div>
 
-<<<<<<< HEAD
-            {/* Summary Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                <div className="bg-surface-page  rounded-lg p-4 shadow">
-                    <p className="text-sm text-gray-500">Total Students</p>
-                    <p className="text-2xl font-bold">{summary.totalStudents}</p>
-                </div>
-                <div className="bg-surface-page  rounded-lg p-4 shadow">
-                    <p className="text-sm text-gray-500">Passed</p>
-                    <p className="text-2xl font-bold text-green-600">{summary.passed}</p>
-                </div>
-                <div className="bg-surface-page  rounded-lg p-4 shadow">
-                    <p className="text-sm text-gray-500">Failed</p>
-                    <p className="text-2xl font-bold text-red-600">{summary.failed}</p>
-                </div>
-                <div className="bg-surface-page  rounded-lg p-4 shadow">
-                    <p className="text-sm text-gray-500">Average Percentage</p>
-                    <p className="text-2xl font-bold text-blue-600">{summary.averagePercentage}%</p>
-                </div>
-            </div>
-
-            {/* Filters */}
-=======
             {/* FILTER */}
->>>>>>> 25b916465205d6070648040701a14dcd2d2c9d57
             <div className="flex gap-4 mb-4">
                 <select
                     className="px-3 py-2 border border-gray-200 rounded"
