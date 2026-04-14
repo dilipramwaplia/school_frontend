@@ -187,7 +187,7 @@ export const MENU_CONFIG = {
         // { id: "par-results", name: "Results", path: "results", icon: BarChart3, section: "academic" },
         // { id: "par-assignments", name: "Assignments", path: "assignments", icon: BookMarked, section: "academic" },
         // { id: "par-timetable", name: "Timetable", path: "timetable", icon: CalendarDays, section: "academic" },
-        { id: "par-marksheets", name: "Marksheets", path: "marksheets", icon: FileBadge, section: "academic" },
+        // { id: "par-marksheets", name: "Marksheets", path: "marksheets", icon: FileBadge, section: "academic" },
         { id: "par-exam", name: "Exam and Results", path: "exam-results", icon: FileBadge, section: "academic" },
 
 

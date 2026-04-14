@@ -837,3 +837,6 @@ export const getStudentDashboard = async () => {
     return await api.get(apiPaths.students.DASHBOARD);
 };
 
+export const getParentDashboard = async () => {
+    return await api.get(apiPaths.parent.DASHBOARD);
+};

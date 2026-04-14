@@ -26,9 +26,10 @@ export const apiPaths = {
     },
     parent: {
         MY_CHILDREN: "/api/parent/my-children",
-        MY_PROFILE: "/api/parent",
+        MY_PROFILE: "/api/parent/profile",
         PAYMENTS: "/api/parent/my-children-fees",
         EXAM_RESULTS: "/api/parent/results",
+        DASHBOARD:"/api/dashboard/parent-dashboard",
 
     },
     teacher: {
