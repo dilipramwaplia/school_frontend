@@ -144,6 +144,8 @@ import {
     getAdminProfile,
     getExamResultsOfStudents,
     getSectionById,
+    downloadStudentResultPdf,
+    getStudentDashboard,
 } from "../api/apiMehods";
 import useAppMutation from "./useAppMutation";
 import { QUERY_KEYS } from "../services/queryKeys";
@@ -561,28 +563,28 @@ export const useStaffSalaryDetails = (staffId) => {
 };
 
 export const examResultsOfStudentsMutation = ({
-  examId,
-  classId,
-  sectionId,
-  page,
-  limit,
-  search,
+    examId,
+    classId,
+    sectionId,
+    page,
+    limit,
+    search,
 }) => {
-  return useQuery({
-    queryKey: ["examResults", examId, classId, sectionId, page, limit, search],
+    return useQuery({
+        queryKey: ["examResults", examId, classId, sectionId, page, limit, search],
 
-    queryFn: () =>
-      getExamResultsOfStudents({
-        examId,
-        classId,
-        sectionId,
-        page,
-        limit,
-        search,
-      }),
+        queryFn: () =>
+            getExamResultsOfStudents({
+                examId,
+                classId,
+                sectionId,
+                page,
+                limit,
+                search,
+            }),
 
-    enabled: !!examId && !!classId,
-  });
+        enabled: !!examId && !!classId,
+    });
 };
 // ✅ Get Student Attendance Query
 export const getStudentAttendanceQuery = (params, enabled = true) => {
@@ -1590,10 +1592,30 @@ export const useStudentExamResults = (params) => {
         apiCall: () => getStudntExamResults(params),
     });
 }
+export const downloadPdfMutation = () => {
+    return useMutation({
+        mutationFn: downloadStudentResultPdf,
+    });
+};
 
+export const studentDashboardMutation = () => {
+    const queryClient = useQueryClient();
+    return useAppQuery({
+        apiCall: getStudentDashboard,
+        successMessage: "Dashboard data fetched successfully 🎉",
+        onSuccessCallback: () => {
+            queryClient.invalidateQueries(["studentDashboard"]);
+        },
+    });
+}
 export const useStudentResultForParent = (params) => {
     return useAppQuery({
         queryKey: ["studentResultForParent", params],
         apiCall: () => getStudentResultForParent(params),
     });
+
+
+
+
+
 }

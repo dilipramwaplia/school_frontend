@@ -72,7 +72,7 @@ const SubjectCard = ({ subject, index }) => {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            <div className="bg-surface-page dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700 h-full transform hover:-translate-y-1">
+            <div className="bg-surface-page  rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-text-heading dark:border-gray-700 h-full transform hover:-translate-y-1">
                 {/* Gradient top bar */}
                 <div className={`h-2 bg-gradient-to-r ${gradientColor}`}></div>
 
@@ -80,15 +80,15 @@ const SubjectCard = ({ subject, index }) => {
                     {/* Icon and Number */}
                     <div className="flex items-start justify-between mb-4">
                         <div className={`w-14 h-14 rounded-xl bg-surface-page ${gradientColor} flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110`}>
-                            <Icon className="w-7 h-7 text-white" />
+                            <Icon className="w-7 h-7 text-text-heading" />
                         </div>
-                        <span className="text-xs font-mono text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-full">
+                        <span className="text-xs font-mono text-text-heading px-2 py-1 rounded-full">
                             #{String(index + 1).padStart(2, '0')}
                         </span>
                     </div>
 
                     {/* Subject Name */}
-                    <h3 className="text-xl font-bold   mb-2 line-clamp-1">
+                    <h3 className="text-xl font-bold text-text-heading   mb-2 line-clamp-1">
                         {subject.name}
                     </h3>
 
@@ -96,7 +96,7 @@ const SubjectCard = ({ subject, index }) => {
                     {/* <button
                         className={`mt-4 w-full py-2 rounded-xl text-sm font-medium transition-all duration-300 flex items-center justify-center gap-2 ${isHovered
                                 ? `bg-gradient-to-r ${gradientColor} text-white shadow-md`
-                                : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
+                                : 'bg-gray-100  text-gray-600 dark:text-gray-300'
                             }`}
                     >
                         View Details
@@ -112,12 +112,12 @@ const SubjectCard = ({ subject, index }) => {
 const SubjectsSkeleton = () => (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
         {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="bg-surface-page dark:bg-gray-800 rounded-2xl overflow-hidden">
-                <div className="h-2 bg-gray-200 dark:bg-gray-700"></div>
+            <div key={i} className="bg-surface-page  rounded-2xl overflow-hidden">
+                <div className="h-2 bg-gray-200 "></div>
                 <div className="p-6">
-                    <div className="w-14 h-14 bg-gray-200 dark:bg-gray-700 rounded-xl mb-4"></div>
-                    <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-lg mb-2 w-3/4"></div>
-                    <div className="mt-4 h-10 bg-gray-200 dark:bg-gray-700 rounded-xl"></div>
+                    <div className="w-14 h-14 bg-gray-200  rounded-xl mb-4"></div>
+                    <div className="h-6 bg-gray-200  rounded-lg mb-2 w-3/4"></div>
+                    <div className="mt-4 h-10 bg-gray-200  rounded-xl"></div>
                 </div>
             </div>
         ))}
@@ -190,7 +190,7 @@ export default function StudentSubjects() {
                                 <GraduationCap className="text-primary" size={28} />
                             </div>
                             <div>
-                                <h1 className="text-2xl sm:text-3xl font-bold  ">
+                                <h1 className="text-2xl sm:text-3xl text-text-heading font-bold  ">
                                     My Subjects
                                 </h1>
                                 <p className="text-sm text-gray-500  mt-1">
@@ -207,7 +207,7 @@ export default function StudentSubjects() {
                                 placeholder="Search subjects..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-xl bg-surface-page dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent w-full sm:w-64"
+                                className="pl-10 pr-4 py-2 border border-gray-200 rounded-xl bg-surface-page  text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent w-full sm:w-64"
                             />
                         </div>
                     </div>

@@ -20,6 +20,8 @@ export const apiPaths = {
         PROFILE: "/api/student/profile",
         STUDENT_ATTENDANCE: "/api/attendance/student",
         EXAM_RESULTS: "/api/student/results",
+        EXAM_RESULTS_PDF:"/api/student/results/pdf",
+        DASHBOARD: "/api/dashboard/student",
 
     },
     parent: {

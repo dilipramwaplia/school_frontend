@@ -784,6 +784,14 @@ export const getStudntExamResults = async (params) => {
     return await api.get(apiPaths.students.EXAM_RESULTS, { params });
 };
 
+
+
+export const downloadStudentResultPdf = async ({ examId }) => {
+    return await api.get(apiPaths.students.EXAM_RESULTS_PDF, {
+        params: { exam_id: examId },
+        responseType: "blob",
+    });
+};
 export const getStudentResultForParent = async (params) => {
     return await api.get(apiPaths.parent.EXAM_RESULTS, { params });
 };
@@ -823,3 +831,9 @@ export const getParentProfile = () => {
 export const getParentPayments = () => {
     return api.get(apiPaths.parent.PAYMENTS);
 };
+
+
+export const getStudentDashboard = async () => {
+    return await api.get(apiPaths.students.DASHBOARD);
+};
+
