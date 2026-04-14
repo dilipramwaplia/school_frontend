@@ -66,13 +66,13 @@ const TimetableSkeleton = () => (
     </div>
     <div className="space-y-4">
       {[1, 2, 3, 4, 5].map((i) => (
-        <div key={i} className="bg-surface-page dark:bg-gray-800 rounded-2xl p-5 shadow-sm">
+        <div key={i} className="bg-surface-page  rounded-2xl p-5 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="w-20 h-20 bg-gray-200 dark:bg-gray-700 rounded-xl"></div>
+            <div className="w-20 h-20 bg-gray-200  rounded-xl"></div>
             <div className="flex-1 space-y-2">
-              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/3"></div>
-              <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
-              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2"></div>
+              <div className="h-4 bg-gray-200  rounded w-1/3"></div>
+              <div className="h-6 bg-gray-200  rounded w-2/3"></div>
+              <div className="h-4 bg-gray-200  rounded w-1/2"></div>
             </div>
           </div>
         </div>
@@ -111,7 +111,7 @@ const ClassCard = ({ entry, index }) => {
       {/* Progress line on the left */}
       <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary/40 to-primary/10 rounded-l-2xl"></div>
 
-      <div className="bg-surface-page dark:bg-gray-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:border-primary/30 transform hover:-translate-y-0.5">
+      <div className="bg-surface-page  rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-400 dark:border-gray-700 hover:border-primary/30 transform hover:-translate-y-0.5">
         <div className="flex flex-col sm:flex-row sm:items-start gap-4">
           {/* Time Card */}
           <div className="sm:w-28 flex-shrink-0">
@@ -142,7 +142,7 @@ const ClassCard = ({ entry, index }) => {
             </div>
 
             <h3 className="text-lg font-bold   mb-3 flex items-center gap-2">
-              <BookOpen className="text-primary" size={18} />
+              <BookOpen className="text-text-heading" size={18} />
               {entry.subjectId?.name || "Subject Not Assigned"}
             </h3>
 

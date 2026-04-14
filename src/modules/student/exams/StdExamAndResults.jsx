@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useStudentExamResults } from '../../../hooks/useQueryMutations';
+import {downloadPdfMutation} from '../../../hooks/useQueryMutations';
 import {
   BookOpen, Calendar, Trophy, TrendingUp, TrendingDown,
   Eye, ChevronDown, ChevronUp, CheckCircle, XCircle,
@@ -9,7 +10,33 @@ import {
 
 const StdExamAndResults = () => {
   const [expandedExam, setExpandedExam] = useState(null);
+const { mutate: downloadPdf, isPending } = downloadPdfMutation();
 
+const handleDownload = () => {
+  downloadPdf(
+    { examId: exams?.[0]?.exam_id },
+    {
+    onSuccess: (data) => {
+  console.log("response", data); // should be Blob
+
+  const url = window.URL.createObjectURL(data); // ✅ use directly
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "result.pdf";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  window.URL.revokeObjectURL(url);
+},
+      onError: (err) => {
+        console.error("Download failed", err);
+      },
+    }
+  );
+};
   const { data: response, isLoading } = useStudentExamResults();
   const results = response?.data?.results;
   const student = results?.student || {};
@@ -162,13 +189,26 @@ const StdExamAndResults = () => {
               Track your exam performance and progress
             </p>
           </div>
-          <button
+<div className='flex items-center gap-3 '>
+          <div>
+            <button
+         onClick={handleDownload}
+            className="inline-flex bg-primary cursor-pointer items-center  gap-2 px-4 py-2 rounded-lg text-white border border-border hover:bg-primary/10 hover:text-primary hover:border-primary/20 transition-all"
+          >
+            <Download className="w-4 h-4" />
+            <span className="text-sm font-medium">Dowanload PDF</span>
+          </button>
+        </div>
+          <div>
+              <button
             onClick={handlePrint}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-card border border-border text-text-secondary hover:bg-primary/10 hover:text-primary hover:border-primary/20 transition-all"
           >
             <Printer className="w-4 h-4" />
             <span className="text-sm font-medium">Print Results</span>
           </button>
+          </div>
+</div>
         </div>
 
         {/* Student Profile Card */}

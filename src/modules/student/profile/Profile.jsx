@@ -28,7 +28,7 @@ import { format } from "date-fns";
 
 // Stat Card Component
 const StatCard = ({ title, value, icon: Icon, color, subtitle }) => (
-    <div className="bg-surface-page dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
+    <div className="bg-surface-page rounded-xl p-5 shadow-sm border border-gray-100 ">
         <div className="flex items-center justify-between mb-3">
             <div className={`p-2 rounded-lg ${color}`}>
                 <Icon className="w-5 h-5 text-white" />
@@ -42,7 +42,7 @@ const StatCard = ({ title, value, icon: Icon, color, subtitle }) => (
 
 // Info Row Component
 const InfoRow = ({ label, value, icon: Icon }) => (
-    <div className="flex items-start gap-3 py-3 border-b border-gray-100 dark:border-gray-700 last:border-0">
+    <div className="flex items-start gap-3 py-3 border-b border-gray-100  last:border-0">
         <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
             <Icon className="w-4 h-4 text-primary" />
         </div>
@@ -86,13 +86,13 @@ const ProfileSkeleton = () => (
     <div className="animate-pulse">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-1">
-                <div className="bg-surface-page dark:bg-gray-800 rounded-2xl p-6">
-                    <div className="w-32 h-32 bg-gray-200 dark:bg-gray-700 rounded-full mx-auto mb-4"></div>
-                    <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mx-auto mb-2"></div>
-                    <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mx-auto mb-4"></div>
+                <div className="bg-surface-page rounded-2xl p-6">
+                    <div className="w-32 h-32 bg-gray-200  rounded-full mx-auto mb-4"></div>
+                    <div className="h-6 bg-gray-200  rounded w-3/4 mx-auto mb-2"></div>
+                    <div className="h-4 bg-gray-200  rounded w-1/2 mx-auto mb-4"></div>
                     <div className="space-y-3">
                         {[1, 2, 3, 4].map((i) => (
-                            <div key={i} className="h-12 bg-gray-100 dark:bg-gray-700 rounded-lg"></div>
+                            <div key={i} className="h-12 bg-gray-100  rounded-lg"></div>
                         ))}
                     </div>
                 </div>
@@ -100,11 +100,11 @@ const ProfileSkeleton = () => (
             <div className="lg:col-span-2">
                 <div className="space-y-6">
                     {[1, 2, 3].map((i) => (
-                        <div key={i} className="bg-surface-page dark:bg-gray-800 rounded-2xl p-6">
-                            <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-1/4 mb-4"></div>
+                        <div key={i} className="bg-surface-page rounded-2xl p-6">
+                            <div className="h-6 bg-gray-200  rounded w-1/4 mb-4"></div>
                             <div className="grid grid-cols-2 gap-4">
                                 {[1, 2, 3, 4].map((j) => (
-                                    <div key={j} className="h-20 bg-gray-100 dark:bg-gray-700 rounded-xl"></div>
+                                    <div key={j} className="h-20 bg-gray-100  rounded-xl"></div>
                                 ))}
                             </div>
                         </div>
@@ -178,11 +178,11 @@ export default function StudentProfile() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         {/* Left Column - Personal Info */}
                         <div className="lg:col-span-1">
-                            <div className="bg-surface-page dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden sticky top-6">
+                            <div className="bg-surface-page  rounded-2xl shadow-sm border border-gray-100  overflow-hidden sticky top-6">
                                 {/* Profile Header */}
                                 <div className="bg-gradient-to-r from-primary/10 to-primary/5 p-6 text-center">
-                                    <div className="w-32 h-32 bg-surface-page from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto shadow-lg">
-                                        <span className="text-4xl font-bold text-white">
+                                    <div className="w-32 h-32 bg-surface-page from-primary to-primary-dark rounded-full flex items-center text-text-heading justify-center mx-auto shadow-lg">
+                                        <span className="text-4xl font-bold text-text-heading">
                                             {student?.firstName?.[0]?.toUpperCase()}{student?.lastName?.[0]?.toUpperCase()}
                                         </span>
                                     </div>
@@ -199,7 +199,7 @@ export default function StudentProfile() {
 
                                 {/* Contact Information */}
                                 <div className="p-5">
-                                    <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                                    <h3 className="text-sm font-semibold text-gray-700  mb-3 flex items-center gap-2">
                                         <Mail size={16} />
                                         Contact Information
                                     </h3>
@@ -211,8 +211,8 @@ export default function StudentProfile() {
                                 </div>
 
                                 {/* Academic Information */}
-                                <div className="p-5 border-t border-gray-100 dark:border-gray-700">
-                                    <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                                <div className="p-5 border-t border-gray-100 ">
+                                    <h3 className="text-sm font-semibold text-gray-700  mb-3 flex items-center gap-2">
                                         <GraduationCap size={16} />
                                         Academic Details
                                     </h3>
@@ -259,7 +259,7 @@ export default function StudentProfile() {
 
                             {/* Attendance Trend */}
                             {attendanceTrend && attendanceTrend.length > 0 && (
-                                <div className="bg-surface-page dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                                <div className="bg-surface-page rounded-2xl shadow-sm border border-gray-100  p-6">
                                     <h3 className="text-lg font-semibold   mb-4 flex items-center gap-2">
                                         <Activity size={20} className="text-primary" />
                                         Recent Attendance
@@ -269,7 +269,7 @@ export default function StudentProfile() {
                             )}
 
                             {/* Subjects */}
-                            <div className="bg-surface-page dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                            <div className="bg-surface-page rounded-2xl shadow-sm border border-gray-100  p-6">
                                 <div className="flex items-center justify-between mb-4">
                                     <h3 className="text-lg font-semibold   flex items-center gap-2">
                                         <BookOpen size={20} className="text-primary" />
@@ -296,14 +296,14 @@ export default function StudentProfile() {
 
                             {/* Recent Results */}
                             {recentResults.length > 0 && (
-                                <div className="bg-surface-page dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                                <div className="bg-surface-page rounded-2xl shadow-sm border border-gray-100  p-6">
                                     <h3 className="text-lg font-semibold   mb-4 flex items-center gap-2">
                                         <Award size={20} className="text-primary" />
                                         Recent Results
                                     </h3>
                                     <div className="space-y-3">
                                         {recentResults.map((result, index) => (
-                                            <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                            <div key={index} className="flex items-center justify-between p-3 bg-gray-50  rounded-lg">
                                                 <div>
                                                     <p className="font-medium  ">{result.examName}</p>
                                                     <p className="text-xs text-gray-500">{result.subject}</p>
@@ -319,9 +319,9 @@ export default function StudentProfile() {
                             )}
 
                             {/* Quick Actions / Info */}
-                            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl p-6 border border-blue-100 dark:border-blue-800">
+                            <div className="bg-gradient-to-r from-blue-50 to-indigo-50  rounded-2xl p-6 border border-blue-100 ">
                                 <div className="flex items-start gap-3">
-                                    <div className="p-2 bg-surface-page dark:bg-gray-800 rounded-lg shadow-sm">
+                                    <div className="p-2 bg-surface-page rounded-lg shadow-sm">
                                         <School className="w-5 h-5 text-primary" />
                                     </div>
                                     <div>

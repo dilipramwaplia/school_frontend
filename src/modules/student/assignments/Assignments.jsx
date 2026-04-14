@@ -46,7 +46,7 @@ const AssignmentCard = ({ assignment, onViewDetails, onSubmit }) => {
     const submissionStatus = assignment.submissionStatus;
 
     return (
-        <div className="bg-surface-page dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700">
+        <div className="bg-surface-page  rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-gray-100 ">
             <div className="p-5">
                 {/* Header */}
                 <div className="flex items-start justify-between mb-3">
@@ -54,7 +54,7 @@ const AssignmentCard = ({ assignment, onViewDetails, onSubmit }) => {
                         <div className="p-2 bg-primary/10 rounded-lg">
                             <FileText className="w-5 h-5 text-primary" />
                         </div>
-                        <h3 className="font-semibold   line-clamp-1">
+                        <h3 className="font-semibold text-text-heading   line-clamp-1">
                             {assignment.title}
                         </h3>
                     </div>
@@ -70,7 +70,7 @@ const AssignmentCard = ({ assignment, onViewDetails, onSubmit }) => {
                 </div>
 
                 {/* Description */}
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
+                <p className="text-sm text-gray-600 text-text-heading mb-4 line-clamp-2">
                     {assignment.description || "No description provided"}
                 </p>
 
@@ -79,7 +79,7 @@ const AssignmentCard = ({ assignment, onViewDetails, onSubmit }) => {
                     <div className="flex items-center gap-2 text-sm">
                         <Calendar size={14} className="text-gray-400" />
                         <span className="text-gray-600 ">Due Date:</span>
-                        <span className={`font-medium ${isOverdue ? 'text-red-600 dark:text-red-400' : 'text-gray-700 dark:text-gray-300'}`}>
+                        <span className={`font-medium ${isOverdue ? 'text-red-600 dark:text-red-400' : 'text-text-heading'}`}>
                             {format(dueDate, "dd MMM yyyy")}
                         </span>
                     </div>
@@ -142,10 +142,10 @@ const AssignmentDetailsModal = ({ assignment, isOpen, onClose }) => {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
-            <div className="bg-surface-page dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                <div className="sticky top-0 bg-surface-page dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-5 flex justify-between items-center">
+            <div className="bg-surface-page  rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+                <div className="sticky top-0 bg-surface-page  border-b border-gray-200  p-5 flex justify-between items-center">
                     <h2 className="text-xl font-bold  ">{assignment.title}</h2>
-                    <button onClick={onClose} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                    <button onClick={onClose} className="p-1 hover:bg-gray-100  rounded-lg transition-colors">
                         <X size={20} />
                     </button>
                 </div>
@@ -448,7 +448,7 @@ export default function StudentAssignments() {
                             placeholder="Search by title or subject..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-xl bg-surface-page dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                            className="w-full pl-10 pr-4 py-2 border border-gray-200  rounded-xl bg-surface-page  text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50"
                         />
                     </div>
                     <div className="relative w-full sm:w-48">
@@ -456,7 +456,7 @@ export default function StudentAssignments() {
                         <select
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-xl bg-surface-page dark:bg-gray-800 text-gray-700 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none"
+                            className="w-full pl-10 pr-4 py-2 border border-gray-200  rounded-xl bg-surface-page  text-text-heading  focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none"
                         >
                             <option value="all">All Status</option>
                             <option value="Pending">Pending</option>

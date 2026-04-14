@@ -147,6 +147,8 @@ import {
     getAssignmentsReport,
     getAdminDashboard,
     teacherDashboard,
+    downloadStudentResultPdf,
+    getStudentDashboard,
 } from "../api/apiMehods";
 import useAppMutation from "./useAppMutation";
 import { QUERY_KEYS } from "../services/queryKeys";
@@ -1614,10 +1616,30 @@ export const useStudentExamResults = (params) => {
         apiCall: () => getStudntExamResults(params),
     });
 }
+export const downloadPdfMutation = () => {
+    return useMutation({
+        mutationFn: downloadStudentResultPdf,
+    });
+};
 
+export const studentDashboardMutation = () => {
+    const queryClient = useQueryClient();
+    return useAppQuery({
+        apiCall: getStudentDashboard,
+        successMessage: "Dashboard data fetched successfully 🎉",
+        onSuccessCallback: () => {
+            queryClient.invalidateQueries(["studentDashboard"]);
+        },
+    });
+}
 export const useStudentResultForParent = (params) => {
     return useAppQuery({
         queryKey: ["studentResultForParent", params],
         apiCall: () => getStudentResultForParent(params),
     });
+
+
+
+
+
 }
