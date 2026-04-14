@@ -30,82 +30,168 @@ import {
   LineChart,
   LogOut,
   HelpCircle,
+  Filter,
+  Download,
+  RefreshCw,
+  School,
+  MapPin,
+  Phone,
+  Mail,
+  TrendingUp as TrendingUpIcon,
+  Users as UsersIcon,
+  Calendar as CalendarIcon,
+  CheckCircle,
+  AlertCircle,
+  Info,
+  Loader,
+  XCircle
 } from 'lucide-react';
+import { adminDashboardQuery } from '../../../hooks/useQueryMutations';
+import DateRangePicker from '../../../components/common/DateRangePicker';
 
 const AdminDashboard = () => {
-  const [selectedPeriod, setSelectedPeriod] = useState('weekly');
+  const [selectedPeriod, setSelectedPeriod] = useState('year');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [dateRange, setDateRange] = useState({
+    startDate: null,
+    endDate: null
+  });
+  const [selectedAcademicSession, setSelectedAcademicSession] = useState('');
+  const [showDatePicker, setShowDatePicker] = useState(false);
 
-  // Chart refs
-  const revenueChartRef = useRef(null);
-  const attendanceChartRef = useRef(null);
-  const subjectChartRef = useRef(null);
-  const feeChartRef = useRef(null);
-  const studentTrendChartRef = useRef(null);
-  const revenueChartInstance = useRef(null);
-  const attendanceChartInstance = useRef(null);
-  const subjectChartInstance = useRef(null);
-  const feeChartInstance = useRef(null);
-  const studentTrendInstance = useRef(null);
+  // Generate academic session options (current year and 2 years before)
+  const getAcademicSessionOptions = () => {
+    const currentYear = new Date().getFullYear();
+    const sessions = [];
 
-  // Static Dashboard Data
-  const dashboardStats = {
-    totalStudents: 1850,
-    newStudentsThisMonth: 124,
-    totalTeachers: 124,
-    totalStaff: 198,
-    monthlyRevenue: 4250000,
-    monthlyExpenses: 2150000,
-    attendanceRate: 94.8,
-    averageMarks: 79.2,
-    pendingFees: 680000,
-    activeClasses: 42,
-    passPercentage: 96.5,
-    libraryBooks: 12500,
+    for (let i = 0; i <= 2; i++) {
+      const year = currentYear - i;
+      sessions.push({
+        value: `${year}-${year + 1}`,
+        label: `${year}-${year + 1}`
+      });
+    }
+
+    return sessions;
   };
 
-  // Trophy Icon Component
-  const Trophy = ({ className }) => (
-    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-    </svg>
-  );
+  const academicSessionOptions = getAcademicSessionOptions();
 
-  // Static Chart Data
+  // Format date to DD-MM-YYYY
+  const formatDateForAPI = (date) => {
+    if (!date) return undefined;
+    const d = new Date(date);
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    return `${day}-${month}-${year}`;
+  };
+
+  // API Query
+  const { data: dashboardData, isLoading, isError, refetch } = adminDashboardQuery({
+    range: selectedPeriod === 'custom' ? 'custom' : selectedPeriod,
+    startDate: dateRange.startDate ? formatDateForAPI(dateRange.startDate) : undefined,
+    endDate: dateRange.endDate ? formatDateForAPI(dateRange.endDate) : undefined,
+    academicSessionId: selectedAcademicSession || undefined
+  });
+
+  // Chart refs
+  const attendanceChartRef = useRef(null);
+  const teacherAttendanceChartRef = useRef(null);
+  const enrollmentChartRef = useRef(null);
+  const studentDistributionChartRef = useRef(null);
+  const teacherSubjectChartRef = useRef(null);
+  const classDistributionChartRef = useRef(null);
+
+  const attendanceChartInstance = useRef(null);
+  const teacherAttendanceChartInstance = useRef(null);
+  const enrollmentChartInstance = useRef(null);
+  const studentDistributionChartInstance = useRef(null);
+  const teacherSubjectChartInstance = useRef(null);
+  const classDistributionChartInstance = useRef(null);
+
+  // Extract data from API response
+  const apiData = dashboardData?.data || {};
+  const summary = apiData.summary || {};
+  const attendance = apiData.attendance || { kpi: {}, chart: { labels: [], data: [] } };
+  const teacherAttendance = apiData.teacherAttendance || { kpi: {}, chart: { labels: [], data: [] } };
+  const enrollment = apiData.enrollment || { kpi: {}, chart: { labels: [], data: [] } };
+  const studentDistribution = apiData.studentDistribution || { byClass: [], bySection: [], byGender: [] };
+  const teacherDistribution = apiData.teacherDistribution || { byDesignation: [], bySubject: [] };
+  const recentActivities = apiData.recentActivities || [];
+
+  // Format numbers with Indian number system
+  const formatIndianNumber = (num) => {
+    if (!num) return '0';
+    let numStr = num.toString();
+    let lastThree = numStr.substring(numStr.length - 3);
+    let otherNumbers = numStr.substring(0, numStr.length - 3);
+    if (otherNumbers !== '') {
+      lastThree = ',' + lastThree;
+    }
+    let result = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
+    return result;
+  };
+
+  // Get valid class data (filter out null values)
+  const validClassData = (studentDistribution.byClass || []).filter(c => c._id && c.name);
+
+  // Handle period change
+  const handlePeriodChange = (period) => {
+    setSelectedPeriod(period);
+    if (period !== 'custom') {
+      setDateRange({ startDate: null, endDate: null });
+    }
+  };
+
+  // Handle date range change
+  const handleDateRangeChange = (range) => {
+    setDateRange(range);
+    if (range.startDate && range.endDate) {
+      setSelectedPeriod('custom');
+    }
+  };
+
+  // Clear date range
+  const clearDateRange = () => {
+    setDateRange({ startDate: null, endDate: null });
+    setSelectedPeriod('year');
+  };
+
+  // Handle academic session change
+  const handleAcademicSessionChange = (session) => {
+    setSelectedAcademicSession(session);
+  };
+
+  // Clear academic session
+  const clearAcademicSession = () => {
+    setSelectedAcademicSession('');
+  };
+
+  // Charts Initialization
   useEffect(() => {
-    // Revenue Trend Chart
-    if (revenueChartRef.current) {
-      if (revenueChartInstance.current) {
-        revenueChartInstance.current.destroy();
+    if (!dashboardData) return;
+
+    // Attendance Overview Chart (Student)
+    if (attendanceChartRef.current && attendance.chart?.labels?.length) {
+      if (attendanceChartInstance.current) {
+        attendanceChartInstance.current.destroy();
       }
-      revenueChartInstance.current = new Chart(revenueChartRef.current, {
+      attendanceChartInstance.current = new Chart(attendanceChartRef.current, {
         type: 'line',
         data: {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          labels: attendance.chart.labels,
           datasets: [
             {
-              label: 'Revenue 2024',
-              data: [2850000, 3120000, 3480000, 3650000, 3920000, 4080000, 4250000, 4520000, 4680000, 4850000, 5120000, 5380000],
+              label: 'Student Attendance Rate (%)',
+              data: attendance.chart.data,
               borderColor: '#2563EB',
               backgroundColor: 'rgba(37, 99, 235, 0.1)',
               fill: true,
               tension: 0.4,
               pointBackgroundColor: '#2563EB',
-              pointBorderColor: '#fff',
-              pointBorderWidth: 2,
-              pointRadius: 4,
-              pointHoverRadius: 6,
-            },
-            {
-              label: 'Revenue 2023',
-              data: [2450000, 2680000, 2950000, 3120000, 3380000, 3550000, 3780000, 3950000, 4120000, 4350000, 4580000, 4750000],
-              borderColor: '#10B981',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              fill: true,
-              tension: 0.4,
-              pointBackgroundColor: '#10B981',
-              pointBorderColor: '#fff',
+              pointBorderColor: '#FFFFFF',
               pointBorderWidth: 2,
               pointRadius: 4,
               pointHoverRadius: 6,
@@ -116,15 +202,117 @@ const AdminDashboard = () => {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } },
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { family: "'Inter', sans-serif" } } },
             tooltip: {
-              backgroundColor: '#1F2937',
+              backgroundColor: '#111827',
+              titleColor: '#FFFFFF',
+              bodyColor: '#D7D3D4',
               callbacks: {
-                label: (context) => {
-                  let label = context.dataset.label || '';
-                  let value = context.parsed.y;
-                  return `${label}: ₹${(value / 100000).toFixed(1)}L`;
-                },
+                label: (context) => `${context.dataset.label}: ${context.parsed.y}%`,
+              },
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: '#E5E7EB' },
+              ticks: { callback: (value) => `${value}%`, font: { family: "'Inter', sans-serif" } },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "'Inter', sans-serif" } },
+            },
+          },
+        },
+      });
+    }
+
+    // Teacher Attendance Chart
+    if (teacherAttendanceChartRef.current && teacherAttendance.chart?.labels?.length) {
+      if (teacherAttendanceChartInstance.current) {
+        teacherAttendanceChartInstance.current.destroy();
+      }
+      teacherAttendanceChartInstance.current = new Chart(teacherAttendanceChartRef.current, {
+        type: 'bar',
+        data: {
+          labels: teacherAttendance.chart.labels,
+          datasets: [
+            {
+              label: 'Teacher Attendance Rate (%)',
+              data: teacherAttendance.chart.data,
+              backgroundColor: '#F59E0B',
+              borderRadius: 8,
+              barPercentage: 0.6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { family: "'Inter', sans-serif" } } },
+            tooltip: {
+              backgroundColor: '#111827',
+              titleColor: '#FFFFFF',
+              bodyColor: '#D7D3D4',
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${context.parsed.y}%`,
+              },
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: '#E5E7EB' },
+              ticks: { callback: (value) => `${value}%`, font: { family: "'Inter', sans-serif" } },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "'Inter', sans-serif" } },
+            },
+          },
+        },
+      });
+    }
+
+    // Enrollment Trend Chart
+    if (enrollmentChartRef.current && enrollment.chart?.labels?.length) {
+      if (enrollmentChartInstance.current) {
+        enrollmentChartInstance.current.destroy();
+      }
+      enrollmentChartInstance.current = new Chart(enrollmentChartRef.current, {
+        type: 'line',
+        data: {
+          labels: enrollment.chart.labels,
+          datasets: [
+            {
+              label: 'New Enrollments',
+              data: enrollment.chart.data,
+              borderColor: '#16A34A',
+              backgroundColor: 'rgba(22, 163, 74, 0.1)',
+              fill: true,
+              tension: 0.4,
+              pointBackgroundColor: '#16A34A',
+              pointBorderColor: '#FFFFFF',
+              pointBorderWidth: 2,
+              pointRadius: 4,
+              pointHoverRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { family: "'Inter', sans-serif" } } },
+            tooltip: {
+              backgroundColor: '#111827',
+              titleColor: '#FFFFFF',
+              bodyColor: '#D7D3D4',
+              callbacks: {
+                label: (context) => `${context.dataset.label}: ${context.parsed.y}`,
               },
             },
           },
@@ -132,113 +320,31 @@ const AdminDashboard = () => {
             y: {
               beginAtZero: true,
               grid: { color: '#E5E7EB' },
-              ticks: { callback: (value) => `₹${(value / 100000).toFixed(0)}L` },
+              ticks: { font: { family: "'Inter', sans-serif" } },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "'Inter', sans-serif" } },
             },
           },
         },
       });
     }
 
-    // Attendance Overview Chart
-    if (attendanceChartRef.current) {
-      if (attendanceChartInstance.current) {
-        attendanceChartInstance.current.destroy();
+    // Student Distribution Pie Chart (Gender)
+    if (studentDistributionChartRef.current && studentDistribution.byGender?.length) {
+      if (studentDistributionChartInstance.current) {
+        studentDistributionChartInstance.current.destroy();
       }
-      attendanceChartInstance.current = new Chart(attendanceChartRef.current, {
-        type: 'bar',
-        data: {
-          labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'],
-          datasets: [
-            {
-              label: 'Present',
-              data: [92, 95, 91, 94, 96],
-              backgroundColor: '#2563EB',
-              borderRadius: 8,
-              barPercentage: 0.6,
-            },
-            {
-              label: 'Absent',
-              data: [8, 5, 9, 6, 4],
-              backgroundColor: '#DC2626',
-              borderRadius: 8,
-              barPercentage: 0.6,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'top', align: 'end', labels: { usePointStyle: true, boxWidth: 8 } },
-            tooltip: { backgroundColor: '#1F2937' },
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              max: 100,
-              grid: { color: '#E5E7EB' },
-              ticks: { callback: (value) => `${value}%` },
-            },
-          },
-        },
-      });
-    }
-
-    // Subject Performance Chart
-    if (subjectChartRef.current) {
-      if (subjectChartInstance.current) {
-        subjectChartInstance.current.destroy();
-      }
-      subjectChartInstance.current = new Chart(subjectChartRef.current, {
-        type: 'bar',
-        data: {
-          labels: ['Mathematics', 'Science', 'English', 'Social Studies', 'Computer Sci', 'Hindi', 'Sanskrit'],
-          datasets: [
-            {
-              label: 'Average Marks (%)',
-              data: [84, 79, 88, 76, 91, 82, 78],
-              backgroundColor: 'rgba(37, 99, 235, 0.8)',
-              borderColor: '#2563EB',
-              borderWidth: 1,
-              borderRadius: 8,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#1F2937',
-              callbacks: { label: (context) => `Average: ${context.parsed.y}%` },
-            },
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              max: 100,
-              grid: { color: '#E5E7EB' },
-              ticks: { callback: (value) => `${value}%` },
-            },
-          },
-        },
-      });
-    }
-
-    // Fee Collection Doughnut Chart
-    if (feeChartRef.current) {
-      if (feeChartInstance.current) {
-        feeChartInstance.current.destroy();
-      }
-      feeChartInstance.current = new Chart(feeChartRef.current, {
+      const genderData = studentDistribution.byGender || [];
+      studentDistributionChartInstance.current = new Chart(studentDistributionChartRef.current, {
         type: 'doughnut',
         data: {
-          labels: ['Paid (₹2.8M)', 'Pending (₹0.68M)', 'Overdue (₹0.24M)'],
+          labels: genderData.map(g => g.gender === 'male' ? 'Boys' : 'Girls'),
           datasets: [
             {
-              data: [68, 22, 10],
-              backgroundColor: ['#16A34A', '#F59E0B', '#DC2626'],
+              data: genderData.map(g => g.count),
+              backgroundColor: ['#2563EB', '#EC4899'],
               borderWidth: 0,
               cutout: '65%',
             },
@@ -248,33 +354,37 @@ const AdminDashboard = () => {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
-            tooltip: { callbacks: { label: (context) => `${context.label}: ${context.parsed}%` } },
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { family: "'Inter', sans-serif" } } },
+            tooltip: {
+              backgroundColor: '#111827',
+              titleColor: '#FFFFFF',
+              bodyColor: '#D7D3D4',
+              callbacks: {
+                label: (context) => `${context.label}: ${context.parsed} students`,
+              },
+            },
           },
         },
       });
     }
 
-    // Student Enrollment Trend
-    if (studentTrendChartRef.current) {
-      if (studentTrendInstance.current) {
-        studentTrendInstance.current.destroy();
+    // Teacher Subject Distribution Chart
+    if (teacherSubjectChartRef.current && teacherDistribution.bySubject?.length) {
+      if (teacherSubjectChartInstance.current) {
+        teacherSubjectChartInstance.current.destroy();
       }
-      studentTrendInstance.current = new Chart(studentTrendChartRef.current, {
-        type: 'line',
+      const subjectData = teacherDistribution.bySubject.filter(s => s.name);
+      teacherSubjectChartInstance.current = new Chart(teacherSubjectChartRef.current, {
+        type: 'bar',
         data: {
-          labels: ['2020', '2021', '2022', '2023', '2024'],
+          labels: subjectData.map(s => s.name),
           datasets: [
             {
-              label: 'Total Students',
-              data: [1250, 1420, 1580, 1720, 1850],
-              borderColor: '#8B5CF6',
-              backgroundColor: 'rgba(139, 92, 246, 0.1)',
-              fill: true,
-              tension: 0.4,
-              pointBackgroundColor: '#8B5CF6',
-              pointRadius: 5,
-              pointHoverRadius: 7,
+              label: 'Number of Teachers',
+              data: subjectData.map(s => s.count),
+              backgroundColor: '#F59E0B',
+              borderRadius: 8,
+              barPercentage: 0.6,
             },
           ],
         },
@@ -282,274 +392,317 @@ const AdminDashboard = () => {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
-            tooltip: { backgroundColor: '#1F2937' },
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#111827',
+              titleColor: '#FFFFFF',
+              bodyColor: '#D7D3D4',
+              callbacks: {
+                label: (context) => `${context.parsed.y} teachers`,
+              },
+            },
           },
           scales: {
-            y: { beginAtZero: true, grid: { color: '#E5E7EB' } },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#E5E7EB' },
+              ticks: { font: { family: "'Inter', sans-serif" } },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "'Inter', sans-serif" } },
+            },
           },
         },
       });
     }
 
-    // Cleanup function
+    // Class Distribution Chart
+    if (classDistributionChartRef.current && validClassData.length) {
+      if (classDistributionChartInstance.current) {
+        classDistributionChartInstance.current.destroy();
+      }
+      classDistributionChartInstance.current = new Chart(classDistributionChartRef.current, {
+        type: 'bar',
+        data: {
+          labels: validClassData.map(c => `Class ${c.name}`),
+          datasets: [
+            {
+              label: 'Number of Students',
+              data: validClassData.map(c => c.count),
+              backgroundColor: '#2563EB',
+              borderRadius: 8,
+              barPercentage: 0.6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#111827',
+              titleColor: '#FFFFFF',
+              bodyColor: '#D7D3D4',
+              callbacks: {
+                label: (context) => `${context.parsed.y} students`,
+              },
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#E5E7EB' },
+              ticks: { font: { family: "'Inter', sans-serif" } },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "'Inter', sans-serif" } },
+            },
+          },
+        },
+      });
+    }
+
+    // Cleanup
     return () => {
-      if (revenueChartInstance.current) revenueChartInstance.current.destroy();
       if (attendanceChartInstance.current) attendanceChartInstance.current.destroy();
-      if (subjectChartInstance.current) subjectChartInstance.current.destroy();
-      if (feeChartInstance.current) feeChartInstance.current.destroy();
-      if (studentTrendInstance.current) studentTrendInstance.current.destroy();
+      if (teacherAttendanceChartInstance.current) teacherAttendanceChartInstance.current.destroy();
+      if (enrollmentChartInstance.current) enrollmentChartInstance.current.destroy();
+      if (studentDistributionChartInstance.current) studentDistributionChartInstance.current.destroy();
+      if (teacherSubjectChartInstance.current) teacherSubjectChartInstance.current.destroy();
+      if (classDistributionChartInstance.current) classDistributionChartInstance.current.destroy();
     };
-  }, []);
+  }, [dashboardData, attendance, teacherAttendance, enrollment, studentDistribution, teacherDistribution, validClassData]);
 
-  // Recent Activities Data
-  const recentActivities = [
-    { id: 1, type: 'student', action: 'New student enrolled', name: 'Aarav Sharma', class: 'Class 10-A', time: '2 minutes ago', icon: GraduationCap, color: 'text-primary', bgColor: 'bg-primary/10' },
-    { id: 2, type: 'fee', action: 'Fee payment received', name: 'Ishita Verma', amount: '₹35,000', time: '1 hour ago', icon: CreditCard, color: 'text-success', bgColor: 'bg-success/10' },
-    { id: 3, type: 'exam', action: 'Exam results published', name: 'Mid-Term Exams', class: 'All Classes', time: '3 hours ago', icon: Award, color: 'text-purple-600', bgColor: 'bg-purple-100' },
-    { id: 4, type: 'attendance', action: 'Low attendance alert', name: 'Class 9-B', attendance: '72%', time: '5 hours ago', icon: UserX, color: 'text-error', bgColor: 'bg-error/10' },
-    { id: 5, type: 'teacher', action: 'New teacher joined', name: 'Dr. Priya Singh', department: 'Mathematics', time: '1 day ago', icon: Briefcase, color: 'text-secondary', bgColor: 'bg-secondary/10' },
-    { id: 6, type: 'achievement', action: 'Sports achievement', name: 'Interschool Cricket Champions', time: '2 days ago', icon: Trophy, color: 'text-warning', bgColor: 'bg-warning/10' },
-  ];
-
-  // Upcoming Events
-  const upcomingEvents = [
-    { id: 1, title: 'Parent-Teacher Meeting', date: 'Dec 15, 2024', time: '10:00 AM', location: 'Auditorium', type: 'meeting', priority: 'high' },
-    { id: 2, title: 'Annual Sports Day', date: 'Dec 20, 2024', time: '9:00 AM', location: 'Sports Ground', type: 'event', priority: 'high' },
-    { id: 3, title: 'Winter Break', date: 'Dec 25, 2024', time: 'All Day', location: 'School Closed', type: 'holiday', priority: 'medium' },
-    { id: 4, title: 'Board Exam Registration', date: 'Jan 5, 2025', time: '11:59 PM', location: 'Deadline', type: 'deadline', priority: 'urgent' },
-    { id: 5, title: 'Science Exhibition', date: 'Jan 10, 2025', time: '9:30 AM', location: 'Science Block', type: 'event', priority: 'medium' },
-  ];
-
-  // Top Performing Students
-  const topStudents = [
-    { id: 1, name: 'Aarav Sharma', class: '12-A', percentage: 98.5, rank: 1, avatar: 'AS' },
-    { id: 2, name: 'Ishita Verma', class: '12-B', percentage: 97.8, rank: 2, avatar: 'IV' },
-    { id: 3, name: 'Rohan Mehta', class: '12-A', percentage: 96.2, rank: 3, avatar: 'RM' },
-    { id: 4, name: 'Priya Patel', class: '12-C', percentage: 95.5, rank: 4, avatar: 'PP' },
-    { id: 5, name: 'Kunal Singh', class: '12-B', percentage: 94.8, rank: 5, avatar: 'KS' },
-  ];
-
-  // Quick Stats Cards
-  const StatCard = ({ title, value, subtext, icon: Icon, trend, trendValue, color }) => (
+  // Stat Card Component
+  const StatCard = ({ title, value, icon: Icon, color, trend, subtitle }) => (
     <div className="bg-surface-card rounded-2xl p-6 shadow-sm border border-border hover:shadow-md transition-all duration-300 group">
       <div className="flex justify-between items-start">
         <div className="flex-1">
-          <p className="text-text-secondary text-sm font-medium mb-1">{title}</p>
-          <h3 className="text-2xl font-bold text-text-primary">{value}</h3>
-          {subtext && <p className="text-xs text-text-secondary mt-1">{subtext}</p>}
+          <p className="text-text-secondary text-xs font-bold uppercase tracking-wider mb-2">{title}</p>
+          <h3 className="text-3xl font-black text-text-primary">{value}</h3>
+          {subtitle && <p className="text-xs text-text-secondary mt-2">{subtitle}</p>}
           {trend && (
-            <div className="flex items-center gap-1 mt-2">
-              {trend === 'up' ? (
-                <TrendingUp className="w-4 h-4 text-success" />
+            <div className="flex items-center gap-1 mt-3">
+              {trend.isUp ? (
+                <TrendingUp className="w-3 h-3 text-success" />
               ) : (
-                <TrendingDown className="w-4 h-4 text-error" />
+                <TrendingDown className="w-3 h-3 text-error" />
               )}
-              <span className={`text-xs font-medium ${trend === 'up' ? 'text-success' : 'text-error'}`}>
-                {trendValue}
+              <span className={`text-xs font-bold ${trend.isUp ? 'text-success' : 'text-error'}`}>
+                {trend.value}
               </span>
-              <span className="text-xs text-text-secondary">vs last month</span>
+              <span className="text-xs text-text-secondary">vs previous period</span>
             </div>
           )}
         </div>
-        <div className={`w-12 h-12 rounded-xl bg-surface-page ${color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
-          <Icon className="w-6 h-6 text-white" />
+        <div className={`w-12 h-12 rounded-2xl bg-surface-page flex items-center justify-center group-hover:scale-110 transition-transform`}>
+          <Icon className={`w-6 h-6 text-primary`} />
         </div>
       </div>
     </div>
   );
 
+  // Loading State
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-surface-page flex items-center justify-center">
+        <div className="text-center">
+          <Loader className="w-12 h-12 text-primary animate-spin mx-auto mb-4" />
+          <p className="text-text-secondary font-medium">Loading dashboard data...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-surface-page">
-      {/* Modern Header */}
+      {/* Header */}
+      <div className="bg-surface-header border-b border-border mx-6 rounded-2xl sticky top-0 z-10">
+        <div className="px-6 py-4">
+          <div className="flex justify-between items-center flex-wrap gap-4">
+            <div>
+              <h1 className="text-2xl font-black text-text-heading tracking-tight">ADMIN DASHBOARD</h1>
+              <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest mt-1">
+                Comprehensive Analytics & Insights
+              </p>
+            </div>
 
+            <div className="flex items-center gap-3 flex-wrap">
+              {/* Academic Session Selector */}
+              <div className="relative">
+                <select
+                  value={selectedAcademicSession}
+                  onChange={(e) => handleAcademicSessionChange(e.target.value)}
+                  className="h-[42px] px-4 pr-10 border rounded-xl bg-surface-card border-border text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer"
+                >
+                  <option value="">All Academic Sessions</option>
+                  {academicSessionOptions.map((session) => (
+                    <option key={session.value} value={session.value}>
+                      {session.label}
+                    </option>
+                  ))}
+                </select>
+                <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" />
+                {selectedAcademicSession && (
+                  <button
+                    onClick={clearAcademicSession}
+                    className="absolute -top-2 -right-2 p-0.5 bg-error text-white rounded-full hover:bg-error/80 transition-colors"
+                  >
+                    <XCircle className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
+
+              {/* Period Filter */}
+              <div className="flex items-center gap-2 bg-surface-page rounded-2xl p-1">
+                {['week', 'month', 'year', 'custom'].map((period) => (
+                  <button
+                    key={period}
+                    onClick={() => handlePeriodChange(period)}
+                    className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${selectedPeriod === period
+                      ? 'bg-primary text-white shadow-md'
+                      : 'text-text-secondary hover:bg-surface-page/50'
+                      }`}
+                  >
+                    {period === 'custom' ? 'Range' : period}
+                  </button>
+                ))}
+              </div>
+
+              {/* Date Range Picker - Only show when custom is selected */}
+              {selectedPeriod === 'custom' && (
+                <div className="relative">
+                  <DateRangePicker
+                    value={dateRange}
+                    onChange={handleDateRangeChange}
+                  />
+                  {(dateRange.startDate || dateRange.endDate) && (
+                    <button
+                      onClick={clearDateRange}
+                      className="absolute -top-2 -right-2 p-1 bg-error text-white rounded-full hover:bg-error/80 transition-colors"
+                    >
+                      <XCircle className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {/* Refresh Button */}
+              <button
+                onClick={() => refetch()}
+                className="p-2 rounded-xl bg-surface-page hover:bg-surface-page/50 transition-colors"
+              >
+                <RefreshCw className="w-4 h-4 text-text-secondary" />
+              </button>
+            </div>
+          </div>
+
+          {/* Active Filters Display */}
+          <div className="mt-3 flex items-center gap-3 flex-wrap">
+            {selectedAcademicSession && (
+              <div className="flex items-center gap-2 text-xs bg-primary/10 text-primary px-3 py-1.5 rounded-full">
+                <Calendar className="w-3 h-3" />
+                <span>Session: {selectedAcademicSession}</span>
+              </div>
+            )}
+            {selectedPeriod === 'custom' && dateRange.startDate && dateRange.endDate && (
+              <div className="flex items-center gap-2 text-xs bg-info/10 text-info px-3 py-1.5 rounded-full">
+                <Calendar className="w-3 h-3" />
+                <span>
+                  {formatDateForAPI(dateRange.startDate)} - {formatDateForAPI(dateRange.endDate)}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       <div className="p-6 max-w-[1600px] mx-auto">
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <StatCard
             title="Total Students"
-            value={dashboardStats.totalStudents}
-            subtext={`+${dashboardStats.newStudentsThisMonth} new this month`}
+            value={formatIndianNumber(summary.totalStudents || 0)}
             icon={GraduationCap}
-            trend="up"
-            trendValue="+8.2%"
-            color="from-blue-500 to-blue-600"
+            color="primary"
+            subtitle={`${formatIndianNumber(summary.totalEnrollments || 0)} new enrollments`}
           />
           <StatCard
             title="Total Teachers"
-            value={dashboardStats.totalTeachers}
-            subtext="Across 42 classes"
+            value={formatIndianNumber(summary.totalTeachers || 0)}
             icon={Briefcase}
-            trend="up"
-            trendValue="+4.5%"
-            color="from-purple-500 to-purple-600"
+            color="secondary"
+            subtitle="Teaching Staff"
           />
           <StatCard
-            title="Monthly Revenue"
-            value={`₹${(dashboardStats.monthlyRevenue / 100000).toFixed(1)}L`}
-            subtext={`Expenses: ₹${(dashboardStats.monthlyExpenses / 100000).toFixed(1)}L`}
-            icon={DollarSign}
-            trend="up"
-            trendValue="+12.3%"
-            color="from-green-500 to-green-600"
+            title="Total Parents"
+            value={formatIndianNumber(summary.totalParents || 0)}
+            icon={Users}
+            color="success"
+            subtitle="Registered Parents"
           />
           <StatCard
-            title="Attendance Rate"
-            value={`${dashboardStats.attendanceRate}%`}
-            subtext="Above national average"
+            title="Avg Attendance"
+            value={`${summary.averageAttendance || 0}%`}
             icon={UserCheck}
-            trend="up"
-            trendValue="+1.8%"
-            color="from-orange-500 to-orange-600"
+            color="info"
+            subtitle="Overall attendance rate"
           />
         </div>
 
-        {/* Key Metrics Row */}
+        {/* Secondary Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-surface-page from-indigo-500 to-indigo-600 rounded-xl p-4 text-white">
-            <div className="flex items-center justify-between">
-              <Award className="w-8 h-8 opacity-80" />
-              <span className="text-2xl font-bold">{dashboardStats.passPercentage}%</span>
+          <div className="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-5 text-white">
+            <div className="flex items-center justify-between mb-3">
+              <School className="w-8 h-8 opacity-80" />
+              <span className="text-2xl font-black">{formatIndianNumber(summary.totalStaff || 0)}</span>
             </div>
-            <p className="text-indigo-100 text-sm mt-2">Pass Percentage</p>
+            <p className="text-white/80 text-xs font-bold uppercase tracking-wider">Total Staff</p>
           </div>
-          <div className="bg-surface-page from-emerald-500 to-emerald-600 rounded-xl p-4 text-white">
-            <div className="flex items-center justify-between">
-              <BookOpen className="w-8 h-8 opacity-80" />
-              <span className="text-2xl font-bold">{dashboardStats.libraryBooks}</span>
-            </div>
-            <p className="text-emerald-100 text-sm mt-2">Library Books</p>
-          </div>
-          <div className="bg-surface-page from-amber-500 to-amber-600 rounded-xl p-4 text-white">
-            <div className="flex items-center justify-between">
+
+          <div className="bg-gradient-to-br from-success to-success/80 rounded-2xl p-5 text-white">
+            <div className="flex items-center justify-between mb-3">
               <Target className="w-8 h-8 opacity-80" />
-              <span className="text-2xl font-bold">{dashboardStats.activeClasses}</span>
+              <span className="text-2xl font-black">{formatIndianNumber(summary.totalEnrollments || 0)}</span>
             </div>
-            <p className="text-amber-100 text-sm mt-2">Active Classes</p>
+            <p className="text-white/80 text-xs font-bold uppercase tracking-wider">Total Enrollments</p>
           </div>
-          <div className="bg-surface-page from-rose-500 to-rose-600 rounded-xl p-4 text-white">
-            <div className="flex items-center justify-between">
-              <Clock className="w-8 h-8 opacity-80" />
-              <span className="text-2xl font-bold">{dashboardStats.averageMarks}%</span>
+
+          <div className="bg-gradient-to-br from-info to-info/80 rounded-2xl p-5 text-white">
+            <div className="flex items-center justify-between mb-3">
+              <UserCheck className="w-8 h-8 opacity-80" />
+              <span className="text-2xl font-black">{attendance.kpi?.attendanceRate || 0}%</span>
             </div>
-            <p className="text-rose-100 text-sm mt-2">Average Marks</p>
+            <p className="text-white/80 text-xs font-bold uppercase tracking-wider">Student Attendance</p>
+          </div>
+
+          <div className="bg-gradient-to-br from-secondary to-secondary/80 rounded-2xl p-5 text-white">
+            <div className="flex items-center justify-between mb-3">
+              <Clock className="w-8 h-8 opacity-80" />
+              <span className="text-2xl font-black">{teacherAttendance.kpi?.attendanceRate || 0}%</span>
+            </div>
+            <p className="text-white/80 text-xs font-bold uppercase tracking-wider">Teacher Attendance</p>
           </div>
         </div>
 
         {/* Charts Row 1 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          {/* Revenue Trend */}
-          <div className="bg-surface-card rounded-2xl p-6 shadow-sm border border-border">
+          {/* Student Attendance Chart */}
+          <div className="bg-surface-card rounded-3xl p-6 shadow-sm border border-border">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h3 className="text-lg font-semibold text-text-primary" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                  Revenue Trend
-                </h3>
-                <p className="text-sm text-text-secondary" style={{ fontFamily: "'Merriweather', serif" }}>
-                  Monthly revenue comparison (2023 vs 2024)
+                <h3 className="text-lg font-black text-text-heading">Student Attendance Trend</h3>
+                <p className="text-xs text-text-secondary font-medium mt-1">
+                  {selectedPeriod === 'custom' && dateRange.startDate && dateRange.endDate
+                    ? `${formatDateForAPI(dateRange.startDate)} - ${formatDateForAPI(dateRange.endDate)}`
+                    : `${selectedPeriod}ly attendance overview`}
                 </p>
               </div>
-              <button className="p-1 hover:bg-surface-page rounded-lg">
-                <MoreVertical className="w-4 h-4 text-text-secondary" />
-              </button>
-            </div>
-            <div className="h-80">
-              <canvas ref={revenueChartRef}></canvas>
-            </div>
-          </div>
-
-          {/* Student Enrollment Trend */}
-          <div className="bg-surface-card rounded-2xl p-6 shadow-sm border border-border">
-            <div className="flex justify-between items-center mb-6">
-              <div>
-                <h3 className="text-lg font-semibold text-text-primary" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                  Student Growth
-                </h3>
-                <p className="text-sm text-text-secondary" style={{ fontFamily: "'Merriweather', serif" }}>
-                  Year-over-year enrollment trend
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl font-bold text-text-primary">+48%</span>
-                <span className="text-xs text-success bg-success/10 px-2 py-1 rounded-full">Growth</span>
-              </div>
-            </div>
-            <div className="h-80">
-              <canvas ref={studentTrendChartRef}></canvas>
-            </div>
-          </div>
-        </div>
-
-        {/* Charts Row 2 */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-          {/* Subject Performance */}
-          <div className="lg:col-span-2 bg-surface-card rounded-2xl p-6 shadow-sm border border-border">
-            <div className="flex justify-between items-center mb-6">
-              <div>
-                <h3 className="text-lg font-semibold text-text-primary" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                  Subject Performance
-                </h3>
-                <p className="text-sm text-text-secondary" style={{ fontFamily: "'Merriweather', serif" }}>
-                  Average marks by subject
-                </p>
-              </div>
-              <button className="text-primary text-sm font-medium hover:text-primary/80 flex items-center gap-1">
-                View Details <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="h-80">
-              <canvas ref={subjectChartRef}></canvas>
-            </div>
-          </div>
-
-          {/* Fee Collection */}
-          <div className="bg-surface-card rounded-2xl p-6 shadow-sm border border-border">
-            <div className="flex justify-between items-center mb-6">
-              <div>
-                <h3 className="text-lg font-semibold text-text-primary" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                  Fee Collection
-                </h3>
-                <p className="text-sm text-text-secondary" style={{ fontFamily: "'Merriweather', serif" }}>
-                  Collection status breakdown
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="text-xs text-text-secondary">Pending Amount</p>
-                <p className="text-lg font-bold text-error">₹{(dashboardStats.pendingFees / 1000).toFixed(0)}K</p>
-              </div>
-            </div>
-            <div className="h-64">
-              <canvas ref={feeChartRef}></canvas>
-            </div>
-            <div className="mt-6 pt-6 border-t border-border">
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-sm text-text-secondary">Collection Target Progress</span>
-                <span className="text-sm font-semibold text-text-primary">71%</span>
-              </div>
-              <div className="h-2 bg-surface-page rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-success to-emerald-500 rounded-full animate-slideIn" style={{ width: '71%' }}></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Charts Row 3 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          {/* Attendance Overview */}
-          <div className="bg-surface-card rounded-2xl p-6 shadow-sm border border-border">
-            <div className="flex justify-between items-center mb-6">
-              <div>
-                <h3 className="text-lg font-semibold text-text-primary" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                  Attendance Overview
-                </h3>
-                <p className="text-sm text-text-secondary" style={{ fontFamily: "'Merriweather', serif" }}>
-                  Weekly attendance breakdown (Current Month)
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl font-bold text-text-primary">{dashboardStats.attendanceRate}%</span>
-                <span className="text-xs text-success bg-success/10 px-2 py-1 rounded-full">+2.1%</span>
+              <div className="px-3 py-1 bg-success/10 rounded-xl">
+                <span className="text-xs font-bold text-success">{attendance.kpi?.attendanceRate || 0}% Rate</span>
               </div>
             </div>
             <div className="h-80">
@@ -557,180 +710,156 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          {/* Top Performing Students */}
-          <div className="bg-surface-card rounded-2xl shadow-sm border border-border">
-            <div className="p-6 border-b border-border">
-              <div className="flex justify-between items-center">
-                <div>
-                  <h3 className="text-lg font-semibold text-text-primary" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                    Top Performers
-                  </h3>
-                  <p className="text-sm text-text-secondary" style={{ fontFamily: "'Merriweather', serif" }}>
-                    Highest academic achievers
-                  </p>
-                </div>
-                <Award className="w-8 h-8 text-warning" />
+          {/* Teacher Attendance Chart */}
+          <div className="bg-surface-card rounded-3xl p-6 shadow-sm border border-border">
+            <div className="flex justify-between items-center mb-6">
+              <div>
+                <h3 className="text-lg font-black text-text-heading">Teacher Attendance Trend</h3>
+                <p className="text-xs text-text-secondary font-medium mt-1">
+                  {selectedPeriod === 'custom' && dateRange.startDate && dateRange.endDate
+                    ? `${formatDateForAPI(dateRange.startDate)} - ${formatDateForAPI(dateRange.endDate)}`
+                    : `${selectedPeriod}ly teacher attendance`}
+                </p>
+              </div>
+              <div className="px-3 py-1 bg-secondary/10 rounded-xl">
+                <span className="text-xs font-bold text-secondary">{teacherAttendance.kpi?.attendanceRate || 0}% Rate</span>
               </div>
             </div>
-            <div className="divide-y divide-border">
-              {topStudents.map((student) => (
-                <div key={student.id} className="p-4 hover:bg-surface-page transition-colors">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-full bg-surface-page ${student.rank === 1 ? 'from-yellow-400 to-yellow-500' :
-                      student.rank === 2 ? 'from-gray-300 to-gray-400' :
-                        student.rank === 3 ? 'from-orange-400 to-orange-500' :
-                          'from-primary to-primary/80'
-                      } flex items-center justify-center text-white font-bold shadow-md`}>
-                      {student.avatar}
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-medium text-text-primary">{student.name}</p>
-                      <p className="text-xs text-text-secondary">{student.class}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-lg font-bold text-success">{student.percentage}%</p>
-                      <p className="text-xs text-text-secondary">Rank #{student.rank}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="p-4 bg-surface-page rounded-b-2xl">
-              <button className="text-primary text-sm font-medium w-full text-center hover:text-primary/80">
-                View Complete Merit List →
-              </button>
+            <div className="h-80">
+              <canvas ref={teacherAttendanceChartRef}></canvas>
             </div>
           </div>
         </div>
 
-        {/* Recent Activities & Events */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Recent Activities */}
-          <div className="bg-surface-card rounded-2xl shadow-sm border border-border">
-            <div className="p-6 border-b border-border">
-              <div className="flex justify-between items-center">
-                <div>
-                  <h3 className="text-lg font-semibold text-text-primary" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                    Recent Activities
-                  </h3>
-                  <p className="text-sm text-text-secondary" style={{ fontFamily: "'Merriweather', serif" }}>
-                    Latest updates from your school
-                  </p>
-                </div>
-                <Activity className="w-5 h-5 text-text-secondary" />
+        {/* Charts Row 2 */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+          {/* Enrollment Trend */}
+          <div className="lg:col-span-2 bg-surface-card rounded-3xl p-6 shadow-sm border border-border">
+            <div className="flex justify-between items-center mb-6">
+              <div>
+                <h3 className="text-lg font-black text-text-heading">Enrollment Trend</h3>
+                <p className="text-xs text-text-secondary font-medium mt-1">New enrollments over time</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl font-black text-text-primary">{formatIndianNumber(enrollment.kpi?.totalEnrollments || 0)}</span>
+                <span className="text-xs text-text-secondary">Total</span>
               </div>
             </div>
-            <div className="divide-y divide-border max-h-96 overflow-y-auto">
-              {recentActivities.map((activity) => (
-                <div key={activity.id} className="p-4 hover:bg-surface-page transition-colors">
-                  <div className="flex items-start gap-3">
-                    <div className={`w-10 h-10 rounded-xl ${activity.bgColor} flex items-center justify-center flex-shrink-0`}>
-                      <activity.icon className={`w-5 h-5 ${activity.color}`} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-text-primary">{activity.action}</p>
-                      <p className="text-sm text-text-secondary mt-0.5">{activity.name}</p>
-                      {activity.class && <p className="text-xs text-text-secondary mt-0.5">{activity.class}</p>}
-                      {activity.amount && <p className="text-xs font-medium text-success mt-0.5">{activity.amount}</p>}
-                      {activity.attendance && <p className="text-xs font-medium text-error mt-0.5">Attendance: {activity.attendance}</p>}
-                    </div>
-                    <div className="text-xs text-text-secondary">{activity.time}</div>
-                  </div>
-                </div>
-              ))}
+            <div className="h-80">
+              <canvas ref={enrollmentChartRef}></canvas>
             </div>
           </div>
 
-          {/* Upcoming Events */}
-          <div className="bg-surface-card rounded-2xl shadow-sm border border-border">
-            <div className="p-6 border-b border-border">
-              <div className="flex justify-between items-center">
-                <div>
-                  <h3 className="text-lg font-semibold text-text-primary" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                    Upcoming Events
-                  </h3>
-                  <p className="text-sm text-text-secondary" style={{ fontFamily: "'Merriweather', serif" }}>
-                    Important dates and deadlines
-                  </p>
-                </div>
-                <Calendar className="w-5 h-5 text-text-secondary" />
+          {/* Student Distribution - Gender */}
+          <div className="bg-surface-card rounded-3xl p-6 shadow-sm border border-border">
+            <div className="flex justify-between items-center mb-6">
+              <div>
+                <h3 className="text-lg font-black text-text-heading">Student Demographics</h3>
+                <p className="text-xs text-text-secondary font-medium mt-1">Gender distribution</p>
               </div>
             </div>
+            <div className="h-64">
+              <canvas ref={studentDistributionChartRef}></canvas>
+            </div>
+            <div className="mt-6 pt-6 border-t border-border">
+              <div className="grid grid-cols-2 gap-4">
+                {studentDistribution.byGender?.map((gender, idx) => (
+                  <div key={idx} className="text-center">
+                    <p className="text-2xl font-black text-text-primary">{formatIndianNumber(gender.count)}</p>
+                    <p className="text-xs font-bold text-text-secondary uppercase tracking-wider">
+                      {gender.gender === 'male' ? 'Boys' : 'Girls'}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Charts Row 3 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          {/* Teacher Subject Distribution */}
+          <div className="bg-surface-card rounded-3xl p-6 shadow-sm border border-border">
+            <div className="flex justify-between items-center mb-6">
+              <div>
+                <h3 className="text-lg font-black text-text-heading">Teachers by Subject</h3>
+                <p className="text-xs text-text-secondary font-medium mt-1">Subject-wise teacher distribution</p>
+              </div>
+            </div>
+            <div className="h-80">
+              <canvas ref={teacherSubjectChartRef}></canvas>
+            </div>
+          </div>
+
+          {/* Class Distribution */}
+          <div className="bg-surface-card rounded-3xl p-6 shadow-sm border border-border">
+            <div className="flex justify-between items-center mb-6">
+              <div>
+                <h3 className="text-lg font-black text-text-heading">Students by Class</h3>
+                <p className="text-xs text-text-secondary font-medium mt-1">Class-wise student distribution</p>
+              </div>
+            </div>
+            {validClassData.length > 0 ? (
+              <div className="h-80">
+                <canvas ref={classDistributionChartRef}></canvas>
+              </div>
+            ) : (
+              <div className="h-80 flex items-center justify-center">
+                <div className="text-center">
+                  <Info className="w-12 h-12 text-text-secondary mx-auto mb-3" />
+                  <p className="text-text-secondary">No class data available</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Recent Activities */}
+        <div className="bg-surface-card rounded-3xl p-6 shadow-sm border border-border">
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <h3 className="text-lg font-black text-text-heading">Recent Activities</h3>
+              <p className="text-xs text-text-secondary font-medium mt-1">Latest updates from your school</p>
+            </div>
+            <Activity className="w-5 h-5 text-text-secondary" />
+          </div>
+
+          {recentActivities.length > 0 ? (
             <div className="divide-y divide-border">
-              {upcomingEvents.map((event) => (
-                <div key={event.id} className="p-4 hover:bg-surface-page transition-colors">
+              {recentActivities.map((activity, idx) => (
+                <div key={activity._id || idx} className="py-4 first:pt-0 last:pb-0">
                   <div className="flex items-start gap-3">
-                    <div className={`w-12 h-12 rounded-xl flex flex-col items-center justify-center flex-shrink-0 ${event.priority === 'urgent' ? 'bg-error/10 animate-pulse' :
-                      event.priority === 'high' ? 'bg-warning/10' :
-                        'bg-info/10'
-                      }`}>
-                      <Calendar className={`w-5 h-5 ${event.priority === 'urgent' ? 'text-error' :
-                        event.priority === 'high' ? 'text-warning' :
-                          'text-info'
-                        }`} />
+                    <div className={`w-10 h-10 rounded-xl ${activity.type === 'attendance' ? 'bg-info/10' :
+                      activity.type === 'enrollment' ? 'bg-success/10' :
+                        'bg-primary/10'
+                      } flex items-center justify-center flex-shrink-0`}>
+                      {activity.type === 'attendance' ? (
+                        <UserCheck className="w-5 h-5 text-info" />
+                      ) : activity.type === 'enrollment' ? (
+                        <GraduationCap className="w-5 h-5 text-success" />
+                      ) : (
+                        <Activity className="w-5 h-5 text-primary" />
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-text-primary">{event.title}</p>
-                      <div className="flex items-center gap-3 mt-1">
-                        <span className="text-xs text-text-secondary">{event.date}</span>
-                        <span className="text-xs text-text-secondary">•</span>
-                        <span className="text-xs text-text-secondary">{event.time}</span>
-                      </div>
-                      <p className="text-xs text-text-secondary mt-1">{event.location}</p>
+                      <p className="text-sm font-medium text-text-primary capitalize">{activity.type}</p>
+                      {activity.description && (
+                        <p className="text-sm text-text-secondary mt-0.5">{activity.description}</p>
+                      )}
+                      <p className="text-xs text-text-secondary mt-1">{activity.timeAgo || 'Recently'}</p>
                     </div>
-                    {event.priority === 'urgent' && (
-                      <span className="text-xs font-medium text-error bg-error/10 px-2 py-1 rounded-full">
-                        Urgent
-                      </span>
-                    )}
                   </div>
                 </div>
               ))}
             </div>
-            <div className="p-4 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-b-2xl">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-primary" />
-                  <span className="text-sm text-text-secondary">Next: Parent-Teacher Meeting in 5 days</span>
-                </div>
-                <button className="text-primary text-sm font-medium hover:text-primary/80">
-                  Add to Calendar
-                </button>
-              </div>
+          ) : (
+            <div className="text-center py-12">
+              <Info className="w-12 h-12 text-text-secondary mx-auto mb-3" />
+              <p className="text-text-secondary">No recent activities</p>
             </div>
-          </div>
+          )}
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(-10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        @keyframes slideIn {
-          from {
-            width: 0%;
-          }
-          to {
-            width: 71%;
-          }
-        }
-        
-        .animate-fadeIn {
-          animation: fadeIn 0.3s ease-out;
-        }
-        
-        .animate-slideIn {
-          animation: slideIn 1s ease-out;
-        }
-      `}</style>
     </div>
   );
 };

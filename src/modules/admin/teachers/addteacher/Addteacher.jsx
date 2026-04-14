@@ -97,7 +97,7 @@ export default function Addteacher() {
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-600 text-slate-900 leading-tight">
             Register a{" "}
-            <span className="italic text-primary">New Teacher</span>
+            <span className=" text-primary">New Teacher</span>
           </h1>
           <p className="mt-3 text-slate-500 text-sm font-400 max-w-md mx-auto leading-relaxed">
             Complete all 6 sections to create a verified teacher account in the system.

@@ -19,6 +19,18 @@ export const login = async (data) => {
 
 //admin
 //userlist for attendance report
+
+export const getAdminDashboard = async (params = {}) => {
+    return await api.get(apiPaths.admin.DASHBOARD, {
+        params: {
+            range: params?.range || undefined,
+            startDate: params?.startDate || undefined,
+            endDate: params?.endDate || undefined,
+            academicSessionId: params?.academicSessionId || undefined,
+        }
+    });
+};
+
 export const getUsersList = async (params) => {
     return await api.get(apiPaths.admin.USERS_LIST, { params });
 };
@@ -138,6 +150,8 @@ export const getTeacherProfile = async () => {
     }
 };
 
+
+
 export const getSubscriptionList = async (params) => {
     return await api.get(apiPaths.superAdmin.SUBSCRIPTION_LIST, { params });
 };
@@ -179,6 +193,18 @@ export const getTeachers = () => {
 
 export const getAdminTeachers = () => {
     return api.get(apiPaths.teacher.ADMIN_TEACHERS);
+};
+
+
+export const teacherDashboard = async (params = {}) => {
+    const cleanParams = Object.fromEntries(
+        Object.entries(params).filter(([_, v]) => v != null)
+    );
+    console.log('here', params)
+
+    return await api.get(apiPaths.teacher.DASHBOARD, {
+        params: cleanParams,
+    });
 };
 
 

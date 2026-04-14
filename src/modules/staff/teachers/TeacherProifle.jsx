@@ -94,7 +94,7 @@ export default function TeacherProfile() {
                                             </span>
                                         ))
                                     ) : (
-                                        <span className="text-xs text-text-secondary italic">No subjects assigned</span>
+                                        <span className="text-xs text-text-secondary ">No subjects assigned</span>
                                     )}
                                 </div>
                             </FormGroup>
@@ -109,7 +109,7 @@ export default function TeacherProfile() {
                                             </div>
                                         ))
                                     ) : (
-                                        <span className="text-xs text-text-secondary italic">No class assigned</span>
+                                        <span className="text-xs text-text-secondary ">No class assigned</span>
                                     )}
                                 </div>
                             </FormGroup>

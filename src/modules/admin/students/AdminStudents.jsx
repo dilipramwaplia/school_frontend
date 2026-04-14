@@ -183,76 +183,76 @@ export default function AdminStudents() {
               <tbody>
                 {!isLoadingStudents && studentList.length > 0
                   ? studentList.map((student) => (
-                      <tr
-                        key={student._id}
-                        className="hover:bg-surface-page/80 transition-colors group"
-                      >
-                        <td className="py-4 px-6 border-b border-border group-last:border-0">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm uppercase flex-shrink-0">
-                              {student.fullName?.substring(0, 2) || "ST"}
+                    <tr
+                      key={student._id}
+                      className="hover:bg-surface-page/80 transition-colors group"
+                    >
+                      <td className="py-4 px-6 border-b border-border group-last:border-0">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm uppercase flex-shrink-0">
+                            {student.fullName?.substring(0, 2) || "ST"}
+                          </div>
+                          <div>
+                            <div className="font-semibold text-text-primary text-[14px]">
+                              {student.fullName}
                             </div>
-                            <div>
-                              <div className="font-semibold text-text-primary text-[14px]">
-                                {student.fullName}
-                              </div>
-                              <div className="text-[12px] text-text-secondary mt-0.5 font-medium">
-                                {student.admissionNumber || "Pending"}
-                              </div>
+                            <div className="text-[12px] text-text-secondary mt-0.5 font-medium">
+                              {student.admissionNumber || "Pending"}
                             </div>
                           </div>
-                        </td>
-                        <td className="py-4 px-6 border-b border-border group-last:border-0">
-                          <div className="text-[13px] text-text-primary font-medium">
-                            Session {student.currentSession}
-                          </div>
-                          <div className="text-[12px] text-text-secondary mt-0.5">
-                            Roll No: {student.rollNumber || "N/A"}
-                          </div>
-                        </td>
-                        <td className="py-4 px-6 border-b border-border group-last:border-0">
-                          <div className="text-[13px] text-text-primary font-medium">
-                            {student.guardianName}
-                          </div>
-                          <div className="text-[12px] text-text-secondary mt-0.5">
-                            Guardian
-                          </div>
-                        </td>
-                        <td className="py-4 px-6 border-b border-border group-last:border-0">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold capitalize border ${student.isActive ? "bg-success/10 text-success border-success/20" : "bg-error/10 text-error border-error/20"}`}
-                          >
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full ${student.isActive ? "bg-success" : "bg-error"}`}
-                            ></span>
-                            {student.isActive ? "Active" : "Inactive"}
-                          </span>
-                        </td>
-                        <td className="py-4 px-6 border-b border-border group-last:border-0 text-right">
-                          <div className="flex items-center justify-end gap-1">
-                            <button
-                              onClick={() =>
-                                handleViewDetail(student?.user?._id)
-                              }
-                              className="p-2 text-text-secondary hover:text-info hover:bg-info/10 rounded-lg transition-colors cursor-pointer"
-                              title="View Profile & Docs"
-                            >
-                              <Eye size={16} />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                  : !isLoadingStudents && (
-                      <tr>
-                        <td
-                          colSpan="5"
-                          className="py-12 text-center text-text-secondary text-sm"
+                        </div>
+                      </td>
+                      <td className="py-4 px-6 border-b border-border group-last:border-0">
+                        <div className="text-[13px] text-text-primary font-medium">
+                          Session {student.currentSession}
+                        </div>
+                        <div className="text-[12px] text-text-secondary mt-0.5">
+                          Roll No: {student.rollNumber || "N/A"}
+                        </div>
+                      </td>
+                      <td className="py-4 px-6 border-b border-border group-last:border-0">
+                        <div className="text-[13px] text-text-primary font-medium">
+                          {student.guardianName}
+                        </div>
+                        <div className="text-[12px] text-text-secondary mt-0.5">
+                          Guardian
+                        </div>
+                      </td>
+                      <td className="py-4 px-6 border-b border-border group-last:border-0">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold capitalize border ${student.isActive ? "bg-success/10 text-success border-success/20" : "bg-error/10 text-error border-error/20"}`}
                         >
-                          No students found matching your criteria.
-                        </td>
-                      </tr>
-                    )}
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${student.isActive ? "bg-success" : "bg-error"}`}
+                          ></span>
+                          {student.isActive ? "Active" : "Inactive"}
+                        </span>
+                      </td>
+                      <td className="py-4 px-6 border-b border-border group-last:border-0 text-right">
+                        <div className="flex items-center justify-end gap-1">
+                          <button
+                            onClick={() =>
+                              handleViewDetail(student?.user?._id)
+                            }
+                            className="p-2 text-text-secondary hover:text-info hover:bg-info/10 rounded-lg transition-colors cursor-pointer"
+                            title="View Profile & Docs"
+                          >
+                            <Eye size={16} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                  : !isLoadingStudents && (
+                    <tr>
+                      <td
+                        colSpan="5"
+                        className="py-12 text-center text-text-secondary text-sm"
+                      >
+                        No students found matching your criteria.
+                      </td>
+                    </tr>
+                  )}
               </tbody>
             </table>
 

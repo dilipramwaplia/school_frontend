@@ -122,7 +122,7 @@ const Holidays = () => {
                                     <h3 className="font-['Montserrat'] font-bold text-text-heading text-xl leading-tight mb-2 group-hover:text-primary transition-colors truncate">
                                         {item.title}
                                     </h3>
-                                    <p className="text-text-secondary text-sm leading-relaxed line-clamp-2 italic font-light">
+                                    <p className="text-text-secondary text-sm leading-relaxed line-clamp-2  font-light">
                                         {item.description || "Official academic recess."}
                                     </p>
 

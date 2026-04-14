@@ -67,10 +67,10 @@ function AssignmentForm({ defaultValues, onSubmit, loading, mode, metaData }) {
             <div className="grid grid-cols-1 gap-4 p-4 bg-surface-page rounded-2xl border border-border">
                 <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Target Audience</p>
                 <div className="space-y-1">
-                    <label className="text-sm font-medium text-text-secondary">Class</label>
+                    <label className="text-sm font-medium text-text-heading">Class</label>
                     <select
                         disabled={isView}
-                        className="w-full h-11 px-3 rounded-xl border border-border bg-surface-page text-sm outline-none disabled:bg-slate-50"
+                        className="w-full h-11 px-3 rounded-xl border border-border text-text-heading  bg-surface-page text-sm outline-none disabled:bg-slate-50"
                         value={values.classId}
                         onChange={(e) => setValues({ ...values, classId: e.target.value, sectionId: "", subjectId: "" })}
                     >
@@ -80,10 +80,10 @@ function AssignmentForm({ defaultValues, onSubmit, loading, mode, metaData }) {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                        <label className="text-sm font-medium text-text-secondary">Section</label>
+                        <label className="text-sm font-medium text-text-heading">Section</label>
                         <select
                             disabled={isView || !values.classId}
-                            className="w-full h-11 px-3 rounded-xl border border-border bg-surface-page text-sm disabled:bg-slate-50"
+                            className="w-full h-11 px-3 rounded-xl border border-border bg-surface-page text-text-heading   text-sm disabled:bg-slate-50"
                             value={values.sectionId}
                             onChange={(e) => setValues({ ...values, sectionId: e.target.value })}
                         >
@@ -193,8 +193,8 @@ export default function AssignmentsPage() {
                 // showError("Teacher section or class ID not found.");
             }
         }
-    }, [user]); 
-    
+    }, [user]);
+
     // Only depend on user, not on nested properties
 
     // Get teacher/section ID from localStorage or context

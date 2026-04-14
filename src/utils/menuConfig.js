@@ -57,7 +57,7 @@ export const MENU_CONFIG = {
 
         // { id: "sa-reports", name: "Reports", path: "reports", icon: FileBarChart, section: "system" },
         // { id: "sa-announcements", name: "Announcements", path: "announcements", icon: Megaphone, section: "system" },
-        { id: "sa-settings", name: "Settings", path: "settings", icon: Settings, section: "system" },
+        // { id: "sa-settings", name: "Settings", path: "settings", icon: Settings, section: "system" },
 
     ],
 
@@ -80,7 +80,7 @@ export const MENU_CONFIG = {
         // finance
         { id: "admin-fees", name: "Fee Structure", path: "fees", icon: Banknote, section: "finance" },
         { id: "admin-payroll", name: "Payroll", path: "payroll", icon: Wallet, section: "finance" },
-        { id: "admin-notices", name: "Notice Board", path: "notices", icon: Megaphone, section: "communication" },
+        // { id: "admin-notices", name: "Notice Board", path: "notices", icon: Megaphone, section: "communication" },
 
 
         // settings
@@ -115,7 +115,7 @@ export const MENU_CONFIG = {
             ]
         },
         { id: 'sa-active-plans', name: 'Active Plans', path: 'active-plans', icon: Database, section: 'system' },
-        { id: "admin-settings", name: "School Settings", path: "settings", icon: Settings, section: "settings" },
+        // { id: "admin-settings", name: "School Settings", path: "settings", icon: Settings, section: "settings" },
         // { id: "teachers", name: "Teachers", path: "teachers", icon: Briefcase, section: "main" },
 
         // { id: "admin-parents", name: "Parents", path: "parents", icon: Users, section: "main" },

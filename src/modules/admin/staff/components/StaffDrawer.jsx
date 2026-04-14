@@ -284,7 +284,7 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
                         );
                       })}
                       {subjectsList.length === 0 && (
-                        <span className="text-xs text-text-secondary italic">
+                        <span className="text-xs text-text-secondary ">
                           No subjects configured.
                         </span>
                       )}

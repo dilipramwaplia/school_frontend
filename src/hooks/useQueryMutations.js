@@ -145,6 +145,8 @@ import {
     getExamResultsOfStudents,
     getSectionById,
     getAssignmentsReport,
+    getAdminDashboard,
+    teacherDashboard,
 } from "../api/apiMehods";
 import useAppMutation from "./useAppMutation";
 import { QUERY_KEYS } from "../services/queryKeys";
@@ -309,6 +311,15 @@ export const deleteSubscriptionMutation = () => {
 
 //admin
 
+
+
+export const adminDashboardQuery = (params) => {
+    return useAppQuery({
+        queryKey: ["adminDashboard", params],
+        apiCall: () => getAdminDashboard(params),
+    });
+};
+
 export const getSubscriptionPlanListQuery = (params) => {
     return useAppQuery({
         queryKey: ["subscriptionPlans", params],
@@ -417,7 +428,7 @@ export const subscriptionList = (params) => {
 export const useRolesList = () => {
     return useAppQuery({
         queryKey: ["roles"],
-        apiCall: fetchRolesList, // ✅ correct
+        apiCall: fetchRolesList,
     });
 };
 
@@ -429,6 +440,15 @@ export const getTeachersMutation = () => {
         onSuccessCallback: (res) => {
             queryClient.invalidateQueries(["teachersList"]);
         },
+    });
+};
+
+
+export const teacherDashboardQuery = (params = {}) => {
+    return useAppQuery({
+        queryKey: ["teacherDashboard", params],
+        apiCall: () => teacherDashboard(params),
+        // enabled: !!(params?.startDate && params?.endDate), // only run if both exist
     });
 };
 

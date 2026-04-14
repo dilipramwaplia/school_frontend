@@ -27,12 +27,14 @@ export const apiPaths = {
     parent: {
         MY_CHILDREN: "/api/parent/my-children",
         MY_PROFILE: "/api/parent",
-        PAYMENTS: "/api/parent/payments",
+        PAYMENTS: "/api/parent/my-children-fees",
         EXAM_RESULTS: "/api/parent/results",
 
     },
 
     teacher: {
+        // http://localhost:4000/api/user/dashboard/teacher?startDate=2026-04-01&endDate=2026-04-10
+        DASHBOARD: "api/user/dashboard/teacher",
         create: "/teachers",
         teachersList: "/teachers",
         createTeacher: "/create/teacher",
@@ -93,9 +95,10 @@ export const apiPaths = {
         UPDATE_ROLE: '/api/super-admin/role/{id}',
         DASHBOARD: '/api/super-admin/dashboard',
     },
-    
-    admin: {
 
+    admin: {
+        // 0/api/user/dashboard/admin?range=toda&startDate=null&endDate=null&academicSessionId=null'
+        DASHBOARD: 'api/user/dashboard/admin',
         ADD_SUBJECT: '/api/admin/subject/reg',
         SUBJECT_LIST: '/api/admin/get/subjects',
         SUBJECT_UPDATE: '/api/admin/subject/{id}',

@@ -174,11 +174,11 @@ export default function AttendanceDetail() {
     // Teacher API uses "totalDays", Student API uses "totalClasses" — normalise both
     const summary = {
         totalClasses: rawSummary.totalClasses ?? rawSummary.totalDays ?? 0,
-        present:      rawSummary.present ?? 0,
-        absent:       rawSummary.absent ?? 0,
-        late:         rawSummary.late ?? 0,
-        halfDay:      rawSummary.halfDay ?? 0,
-        holiday:      rawSummary.holiday ?? 0,
+        present: rawSummary.present ?? 0,
+        absent: rawSummary.absent ?? 0,
+        late: rawSummary.late ?? 0,
+        halfDay: rawSummary.halfDay ?? 0,
+        holiday: rawSummary.holiday ?? 0,
         attendancePercentage: rawSummary.attendancePercentage ?? "0",
     };
     const records = attendanceData?.records || [];
@@ -228,7 +228,7 @@ export default function AttendanceDetail() {
             records.forEach(r => rows.push([
                 formatDate(r.date),
                 r.status || "-",
-                r.checkInTime  ? new Date(r.checkInTime).toLocaleString()  : "-",
+                r.checkInTime ? new Date(r.checkInTime).toLocaleString() : "-",
                 r.checkOutTime ? new Date(r.checkOutTime).toLocaleString() : "-",
             ].map(c => `"${c}"`).join(",")));
         } else {
@@ -560,7 +560,7 @@ export default function AttendanceDetail() {
                                                                     {formatTime(record.checkOutTime)}
                                                                 </span>
                                                             ) : (
-                                                                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, color: "var(--color-text-secondary)", fontStyle: "italic" }}>
+                                                                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, color: "var(--color-text-secondary)", fontStyle: "" }}>
                                                                     Not checked out
                                                                 </span>
                                                             )}
@@ -654,7 +654,7 @@ export default function AttendanceDetail() {
                                         <span style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "var(--color-text-secondary)", fontWeight: 500 }}>
                                             <LogOut size={12} color="var(--color-error)" /> Check-Out Time
                                         </span>
-                                        <span style={{ fontSize: 13, fontWeight: 600, color: selectedRecord.checkOutTime ? "var(--color-error)" : "var(--color-text-secondary)", fontStyle: selectedRecord.checkOutTime ? "normal" : "italic" }}>
+                                        <span style={{ fontSize: 13, fontWeight: 600, color: selectedRecord.checkOutTime ? "var(--color-error)" : "var(--color-text-secondary)", fontStyle: selectedRecord.checkOutTime ? "normal" : "" }}>
                                             {selectedRecord.checkOutTime ? formatDateTime(selectedRecord.checkOutTime) : "Not checked out"}
                                         </span>
                                     </div>
