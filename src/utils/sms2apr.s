@@ -1,5 +1,5 @@
 -- ============================================================
---  EduCore SMS — Full Schema v2
+--  EduPanel SMS — Full Schema v2
 --  Changes from v1:
 --   • Unified users table (all roles login via single table)
 --   • user_roles: many-to-many, one email → multiple roles
@@ -256,7 +256,7 @@ CREATE TABLE `super_admins` (
 
 -- Seed super admin (password should be bcrypt hash in production — use migration script)
 INSERT INTO `users` (`name`, `email`, `password_hash`, `is_active`, `is_verified`)
-VALUES ('Super Admin', 'superadmin@educore.app', '$2b$12$REPLACE_WITH_BCRYPT_HASH', 1, 1);
+VALUES ('Super Admin', 'superadmin@EduPanel.app', '$2b$12$REPLACE_WITH_BCRYPT_HASH', 1, 1);
 
 SET @super_user_id = LAST_INSERT_ID();
 

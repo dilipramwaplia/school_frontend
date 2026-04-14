@@ -12,8 +12,14 @@ import {
 function formatINR(amount) {
     return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount)
 }
+// In formatDate function - ensure 'iso' is a string
 function formatDate(iso) {
-    return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+    if (!iso || typeof iso !== 'string') return 'N/A';
+    try {
+        return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+    } catch (e) {
+        return 'Invalid date';
+    }
 }
 function daysLabel(days) {
     if (days >= 365) return `${Math.round(days / 365)}y`
@@ -196,7 +202,9 @@ function PlanCard({ plan, isCurrentPlan, onSelect, isLoading }) {
                 <ul className="flex flex-col gap-2 flex-1 mb-5">
                     <li className="flex items-center gap-2 text-sm text-text-secondary">
                         <CheckIcon />
-                        <span className="capitalize">{plan.features}</span>
+                        <span className="capitalize">
+                            {typeof plan.features === 'string' ? plan.features : JSON.stringify(plan.features)}
+                        </span>
                     </li>
                     <li className="flex items-center gap-2 text-sm text-text-secondary">
                         <CheckIcon />
@@ -271,7 +279,7 @@ function openRazorpay({ order, schoolInfo, onSuccess, onDismiss }) {
         amount: order.amount,
         currency: order.currency ?? 'INR',
         order_id: order.id,
-        name: 'EduCore',
+        name: 'EduPanel',
         description: 'School Subscription',
         prefill: {
             name: schoolInfo?.name ?? '',
@@ -287,7 +295,7 @@ function openRazorpay({ order, schoolInfo, onSuccess, onDismiss }) {
 
 // ─── main page ───────────────────────────────────────────────────────────────
 
-export const AdminSubscriptionPage = () => {
+export default function AdminSubscriptionPage() {
     const [searchParams] = useSearchParams()
     const navigate = useNavigate()
 
@@ -303,7 +311,8 @@ export const AdminSubscriptionPage = () => {
     const isLoading = plansLoading || activeSubsLoading
 
 
-    console.log('subscription', subscription)
+
+
     // pending state: order created but payment not done yet
     const isPendingPayment = subscription?.status === 'payment_pending' && !!subscription?.razorpayOrderId
 

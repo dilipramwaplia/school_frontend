@@ -533,7 +533,7 @@ const AdminDashboard = () => {
             <div className="flex items-center gap-3 flex-wrap">
               {/* Academic Session Selector */}
               <div className="relative">
-                <select
+                {/* <select
                   value={selectedAcademicSession}
                   onChange={(e) => handleAcademicSessionChange(e.target.value)}
                   className="h-[42px] px-4 pr-10 border rounded-xl bg-surface-card border-border text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer"
@@ -544,7 +544,7 @@ const AdminDashboard = () => {
                       {session.label}
                     </option>
                   ))}
-                </select>
+                </select> */}
                 <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" />
                 {selectedAcademicSession && (
                   <button

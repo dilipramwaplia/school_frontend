@@ -323,6 +323,7 @@ export const adminDashboardQuery = (params) => {
 };
 
 export const getSubscriptionPlanListQuery = (params) => {
+    console.log('sdfjkasdjhfkadsfa>>>')
     return useAppQuery({
         queryKey: ["subscriptionPlans", params],
         apiCall: () => getAdminPlanList(params),

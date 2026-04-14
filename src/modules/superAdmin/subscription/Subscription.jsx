@@ -159,7 +159,7 @@ export default function Subscription() {
                     <div>
                         <h1 className="text-2xl font-bold text-text-heading">Subscribtions</h1>
                         <p className="text-sm text-text-secondary mt-0.5">
-                            Manage all Subscribtions on EduCore.
+                            Manage all Subscribtions on EduPanel.
                         </p>
                     </div>
                     <div className="flex justify-end">

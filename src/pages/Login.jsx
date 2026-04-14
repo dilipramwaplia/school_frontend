@@ -113,7 +113,7 @@ const Login = () => {
                             color: "var(--color-sidebar-text)",
                         }}
                     >
-                        EduCore
+                        EduPanel
                     </span>
                 </div>
 
@@ -152,7 +152,7 @@ const Login = () => {
                     className="text-xs relative z-10"
                     style={{ color: "var(--color-text-secondary)", opacity: 0.5 }}
                 >
-                    © {new Date().getFullYear()} EduCore. All rights reserved.
+                    © {new Date().getFullYear()} EduPanel. All rights reserved.
                 </p>
             </div>
 
@@ -178,7 +178,7 @@ const Login = () => {
                                 color: "var(--color-text-heading)",
                             }}
                         >
-                            EduCore
+                            EduPanel
                         </span>
                     </div>
 
@@ -326,13 +326,13 @@ const Login = () => {
 
                         {/* Forgot Password */}
                         <div className="flex justify-end">
-                            <button
+                            {/* <button
                                 type="button"
                                 className="text-xs font-medium transition-colors"
                                 style={{ color: "var(--color-primary)" }}
                             >
                                 Forgot password?
-                            </button>
+                            </button> */}
                         </div>
 
                         {/* Submit */}
@@ -379,7 +379,7 @@ const Login = () => {
                     </form>
 
                     {/* Help text */}
-                    <p
+                    {/* <p
                         className="text-xs text-center mt-8"
                         style={{ color: "var(--color-text-secondary)" }}
                     >
@@ -391,7 +391,7 @@ const Login = () => {
                         >
                             Contact your administrator
                         </button>
-                    </p>
+                    </p> */}
                 </div>
             </div>
         </div>

@@ -432,7 +432,7 @@ export default function SchoolsPage() {
     );
 
     const panelMeta = {
-        [PANEL_MODE.ADD]: { title: "Register School", subtitle: "Add a new institution to EduCore" },
+        [PANEL_MODE.ADD]: { title: "Register School", subtitle: "Add a new institution to EduPanel" },
         [PANEL_MODE.VIEW]: { title: "View School", subtitle: "View school details" },
         [PANEL_MODE.EDIT]: { title: "Edit School", subtitle: `Updating: ${panel.row?.name ?? ""}` },
         [PANEL_MODE.STATUS]: { title: "Update Status", subtitle: "Toggle school active / inactive" },
@@ -464,7 +464,7 @@ export default function SchoolsPage() {
                     <div>
                         <h1 className="text-2xl font-bold text-text-heading">Schools</h1>
                         <p className="text-sm text-text-secondary mt-0.5">
-                            Manage all registered schools on EduCore.
+                            Manage all registered schools on EduPanel.
                         </p>
                     </div>
                     <button

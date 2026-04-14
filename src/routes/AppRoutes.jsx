@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react";
 
 import ProtectedRoute from "./ProtectedRoute";
 import { ROLES } from "../utils/roles";
+// import AdminSubscriptionPage from "../modules/admin/subscription/AdminSubscriptionPage";
 
 // 🔥 Lazy imports
 const Login = lazy(() => import("../pages/Login"));
@@ -11,48 +12,58 @@ const AdminLayout = lazy(() => import("../layouts/AdminLayout"));
 const StudentLayout = lazy(() => import("../layouts/StudentLayout"));
 const SuperAdminLayout = lazy(() => import("../layouts/SuperAdminLayout"));
 
-import PageLoader from "../components/common/PageLoader";
-import ParentLayout from "../layouts/ParentLayout";
-import SchoolsPage from "../modules/superAdmin/schools/SchoolPage";
-import SubjectPage from "../modules/admin/subjects/SubjectPage";
-import RolesPage from "../modules/superAdmin/roles/RolesPage";
+// Super Admin Modules
+const SchoolsPage = lazy(() => import("../modules/superAdmin/schools/SchoolPage"));
+const RolesPage = lazy(() => import("../modules/superAdmin/roles/RolesPage"));
+const PageLoader = lazy(() => import("../components/common/PageLoader"));
+// Admin Modules
+const SubjectPage = lazy(() => import("../modules/admin/subjects/SubjectPage"));
+const AdminStaff = lazy(() => import("../modules/admin/staff/AdminStaff"));
+const HolidaysPage = lazy(() => import("../modules/admin/holidays/HolidaysPage"));
+const AdminStudents = lazy(() => import("../modules/admin/students/AdminStudents"));
+const FeesReport = lazy(() => import("../modules/admin/reports/fees/FeesReport"));
+const FeesDetails = lazy(() => import("../modules/admin/reports/fees/FeesDetails"));
+const AttendanceReport = lazy(() => import("../modules/admin/reports/attendance/AttendanceReport"));
+const AttendanceDetail = lazy(() => import("../modules/admin/reports/attendance/AttendanceDetail"));
+const AdminSubscriptionPage = lazy(() => import("../modules/admin/subscription/AdminSubscriptionPage"));
+const PayRollDetails = lazy(() => import("../modules/admin/payroll/PayRollDetails"));
+const PayRollList = lazy(() => import("../modules/admin/payroll/PayRollList"));
+const SchoolSetting = lazy(() => import("../modules/admin/school-setting/SchoolSetting"));
+const AdminProfile = lazy(() => import("../modules/admin/profile/AdminProfile"));
+const Holidays = lazy(() => import("../modules/admin/staff/Holidays"));
 
-import AdminStaff from "../modules/admin/staff/AdminStaff";
-import HolidaysPage from "../modules/admin/holidays/HolidaysPage";
-import AdminStudents from "../modules/admin/students/AdminStudents";
-import Holidays from "../modules/admin/staff/Holidays";
-import AssignmentsPage from "../modules/staff/assignments/AssignmentPage";
-import StudentHolidays from "../modules/student/holidays/StudentHolidays.jsx";
-import StudentTimetable from "../modules/student/timetable/StudentTimetable.jsx";
-import FeesReport from "../modules/admin/reports/fees/FeesReport.jsx";
-import FeesDetails from "../modules/admin/reports/fees/FeesDetails.jsx";
+// Staff Modules
+const AssignmentsPage = lazy(() => import("../modules/staff/assignments/AssignmentPage"));
+const TeacherTimeTable = lazy(() => import("../modules/staff/TeacherTimeTable"));
+const StudentAttendancePage = lazy(() => import("../modules/staff/attendance/AttendancePage"));
+const TeacherProfile = lazy(() => import("../modules/staff/teachers/TeacherProifle"));
+const AssignmentSubmission = lazy(() => import("../modules/staff/assignments/AssignmentSubmission"));
+const TeacherAttendanceRecords = lazy(() => import("../modules/staff/TeacherAttendanceRecords"));
+const StudentMarksByStaffPage = lazy(() => import("../modules/staff/StudentMarksByStaffPage"));
+const GiveExamMarkorUpload = lazy(() => import("../modules/staff/GiveExamMarkorUpload"));
+const AssignmentReportPage = lazy(() => import("../modules/staff/assignments/AssignmentReportPage"));
 
-import TeacherTimeTable from "../modules/staff/TeacherTimeTable";
-import StudentAttendancePage from "../modules/staff/attendance/AttendancePage.jsx";
-import TeacherProfile from "../modules/staff/teachers/TeacherProifle.jsx";
-import AssignmentSubmission from "../modules/staff/assignments/AssignmentSubmission.jsx";
-import TeacherAttendanceRecords from "../modules/staff/TeacherAttendanceRecords.jsx";
-import AttendanceReport from "../modules/admin/reports/attendance/AttendanceReport.jsx";
-import AttendanceDetail from "../modules/admin/reports/attendance/AttendanceDetail.jsx";
-import ParentChildrenAttendance from "../modules/parent/children/ParentChildrenAttendance.jsx";
-import ParentProfile from "../modules/parent/profile/ParentProfile.jsx";
-import ParentPayments from "../modules/parent/payments/ParentPayments.jsx";
-import ParentAssignments from "../modules/parent/assignments/ParentAssignments.jsx";
-import { AdminSubscriptionPage } from "../modules/admin/subscription/AdminSubscriptionPage.jsx";
-import StudentMarksByStaffPage from "../modules/staff/StudentMarksByStaffPage.jsx";
-import GiveExamMarkorUpload from "../modules/staff/GiveExamMarkorUpload.jsx";
-import PayRollDetails from "../modules/admin/payroll/PayRollDetails.jsx";
-import PayRollList from "../modules/admin/payroll/PayRollList.jsx";
-import SchoolSetting from "../modules/admin/school-setting/SchoolSetting.jsx";
-import ExamAndResultsParentPage from "../modules/parent/results/ExamAndResultsParentPage.jsx";
-import StdExamAndResults from "../modules/student/exams/StdExamAndResults.jsx";
-import AdminProfile from "../modules/admin/profile/AdminProfile.jsx";
-import AssignmentReportPage from "../modules/staff/assignments/AssignmentReportPage.jsx";
+// Student Modules
+const StudentHolidays = lazy(() => import("../modules/student/holidays/StudentHolidays"));
+const StudentTimetable = lazy(() => import("../modules/student/timetable/StudentTimetable"));
+const StdExamAndResults = lazy(() => import("../modules/student/exams/StdExamAndResults"));
+
+// Parent Modules
+const ParentChildrenAttendance = lazy(() => import("../modules/parent/children/ParentChildrenAttendance"));
+const ParentProfile = lazy(() => import("../modules/parent/profile/ParentProfile"));
+const ParentPayments = lazy(() => import("../modules/parent/payments/ParentPayments"));
+const ParentAssignments = lazy(() => import("../modules/parent/assignments/ParentAssignments"));
+const ExamAndResultsParentPage = lazy(() => import("../modules/parent/results/ExamAndResultsParentPage"));
+
+// Common Components
+
 
 //staff imports
 const StaffDashboard = lazy(
   () => import("../modules/staff/dashboard/StaffDashboard"),
 );
+const ParentLayout = lazy(() => import("../layouts/ParentLayout"));
+
 const StaffLayout = lazy(() => import("../layouts/StaffLayout"));
 const StaffTeachers = lazy(
   () => import("../modules/staff/teachers/StaffTeachers"),

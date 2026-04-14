@@ -216,7 +216,7 @@ export default function Classes() {
         <div>
           <h1 className="text-2xl font-bold text-text-heading">Classes</h1>
           <p className="text-sm text-text-secondary mt-0.5">
-            Manage all Classes on EduCore.
+            Manage all Classes on EduPanel.
           </p>
         </div>
         <div className="flex justify-end">
@@ -257,8 +257,8 @@ export default function Classes() {
           page={page}
           addLabel="Add Subscription"
           onSearch={(val) => { setSearch(val); setPage(1); }}
-                onPageChange={(newPage) => setPage(newPage)}
-  // ✅ FIX
+          onPageChange={(newPage) => setPage(newPage)}
+          // ✅ FIX
           actionCell={(row) => (
             <div className="flex items-center gap-1">
 
