@@ -148,5 +148,7 @@ export const MENU_CONFIG = {
 
         // personal
         { id: "par-fees", name: "Fees & Payments", path: "payments", icon: Receipt, section: "personal" },
+        { id: "stu-profile", name: "My Profile", path: "profile", icon: UserCircle, section: "personal" },
+
     ],
 };

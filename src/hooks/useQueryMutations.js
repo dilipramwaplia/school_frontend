@@ -149,6 +149,7 @@ import {
     teacherDashboard,
     downloadStudentResultPdf,
     getStudentDashboard,
+    getParentDashboard,
 } from "../api/apiMehods";
 import useAppMutation from "./useAppMutation";
 import { QUERY_KEYS } from "../services/queryKeys";
@@ -1637,10 +1638,18 @@ export const useStudentResultForParent = (params) => {
     return useAppQuery({
         queryKey: ["studentResultForParent", params],
         apiCall: () => getStudentResultForParent(params),
+    });}
+
+
+
+export const parentDashboardMutation = () => {
+    const queryClient = useQueryClient();
+    return useAppQuery({
+        apiCall: getParentDashboard,
+        successMessage: "Dashboard data fetched successfully 🎉",
+        onSuccessCallback: () => {
+            queryClient.invalidateQueries(["parentDashboard"]);
+        },
     });
-
-
-
-
-
 }
+
