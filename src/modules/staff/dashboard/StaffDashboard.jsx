@@ -585,11 +585,11 @@ export default function StaffDashboard() {
             {/* Stats Row */}
             <StatsRow stats={stats} />
 
-            {/* Middle Row */}
+            {/* Middle Row
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
               <RecentActivitiesCard />
               <QuickActionsCard />
-            </div>
+            </div> */}
 
             {/* Bottom Row */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

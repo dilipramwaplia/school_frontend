@@ -124,11 +124,6 @@ export default function FeesReport() {
                 const sectionName = row.sectionId?.name || 'N/A';
                 return `${className}${getClassSuffix(className)} - ${sectionName}`;
             }
-        },
-        {
-            key: "result",
-            label: "Status",
-            render: (val, row) => getStatusBadge(row.result)
         }
     ];
 

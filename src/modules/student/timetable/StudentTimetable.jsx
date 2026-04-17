@@ -205,36 +205,6 @@ const EmptyState = ({ day }) => (
   </div>
 );
 
-// Statistics Summary Component
-const StatisticsSummary = ({ schedule }) => {
-  const totalClasses = schedule.reduce((sum, day) => sum + day.length, 0);
-  const avgClassesPerDay = (totalClasses / 6).toFixed(1);
-
-  return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-      <div className="bg-surface-page p-3 text-center">
-        <GraduationCap className="w-5 h-5 text-blue-600 mx-auto mb-1" />
-        <p className="text-2xl font-bold text-blue-600">{totalClasses}</p>
-        <p className="text-xs text-gray-600 ">Total Classes</p>
-      </div>
-      <div className="bg-surface-page f rounded-xl p-3 text-center">
-        <CalendarDays className="w-5 h-5 text-green-600 mx-auto mb-1" />
-        <p className="text-2xl font-bold text-green-600">{avgClassesPerDay}</p>
-        <p className="text-xs text-gray-600 ">Avg/Day</p>
-      </div>
-      <div className="bg-surface-page  rounded-xl p-3 text-center">
-        <Clock className="w-5 h-5 text-purple-600 mx-auto mb-1" />
-        <p className="text-2xl font-bold text-purple-600">6</p>
-        <p className="text-xs text-gray-600 ">Periods/Day</p>
-      </div>
-      <div className="bg-surface-page from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20 rounded-xl p-3 text-center">
-        <Bell className="w-5 h-5 text-orange-600 mx-auto mb-1" />
-        <p className="text-2xl font-bold text-orange-600">{DAYS_OF_WEEK.length}</p>
-        <p className="text-xs text-gray-600 ">School Days</p>
-      </div>
-    </div>
-  );
-};
 
 // Main Component
 export default function StudentTimetable() {
@@ -316,8 +286,6 @@ export default function StudentTimetable() {
           <TimetableSkeleton />
         ) : (
           <>
-            {/* Statistics Summary */}
-            <StatisticsSummary schedule={scheduleArray} />
 
             {/* Current Period Indicator */}
             {currentPeriod && <CurrentTimeIndicator currentPeriod={currentPeriod} />}

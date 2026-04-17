@@ -8,7 +8,10 @@ import api from "../../../../api/apiConfig";
 import Input from "../../../../components/common/Input";
 import Select from "../../../../components/common/Select";
 import SubmitButton from "../../../../components/common/Button";
-import { enrollStudentMutation, useStudentDetail } from "../../../../hooks/useQueryMutations";
+import {
+  enrollStudentMutation,
+  useStudentDetail,
+} from "../../../../hooks/useQueryMutations";
 
 const INITIAL_FORM_STATE = {
   firstName: "",
@@ -47,8 +50,10 @@ function StudentDrawer({
   const queryClient = useQueryClient();
   const [formData, setFormData] = useState(INITIAL_FORM_STATE);
 
-const { data: singleRes, isLoading: isFetching } =
-  useStudentDetail(studentId, mode === "add");
+  const { data: singleRes, isLoading: isFetching } = useStudentDetail(
+    studentId,
+    mode === "add",
+  );
 
   useEffect(() => {
     if (mode === "add") {
@@ -56,7 +61,7 @@ const { data: singleRes, isLoading: isFetching } =
     }
   }, [singleRes, mode, isOpen, roles]);
 
-const enrollMutation = enrollStudentMutation(onClose);
+  const enrollMutation = enrollStudentMutation(onClose);
 
   if (!isOpen) return null;
 
@@ -71,15 +76,57 @@ const enrollMutation = enrollStudentMutation(onClose);
     }
   };
 
-const handleSubmit = (e) => {
-  e.preventDefault();
+  const validateForm = () => {
+    const { firstName, lastName, dob, email, phone, parentEmail, parentPhone } =
+      formData;
 
-  if (mode === "add") {
-    enrollMutation.mutate(formData);
-  } else {
-   
-  }
-};
+    // Required fields check
+    if (!firstName || !lastName || !dob || !email || !phone) {
+      toast.error("Please fill all required student fields");
+      return false;
+    }
+
+    // 📅 DOB validation (minimum age = 2 years)
+    const today = new Date();
+    const birthDate = new Date(dob);
+
+    const age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+
+    const actualAge =
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+        ? age - 1
+        : age;
+
+    if (actualAge < 2) {
+      toast.error("Student must be at least 2 years old");
+      return false;
+    }
+
+    // 📧 Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email) || !emailRegex.test(parentEmail)) {
+      toast.error("Enter valid email address");
+      return false;
+    }
+
+    // 📱 Phone validation (10 digits)
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(phone) || !phoneRegex.test(parentPhone)) {
+      toast.error("Enter valid 10-digit phone number");
+      return false;
+    }
+
+    return true;
+  };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    if (mode === "add") {
+      enrollMutation.mutate(formData);
+    }
+  };
 
   // Dropdown Mappings
   const roleOptions =
@@ -156,6 +203,7 @@ const handleSubmit = (e) => {
                   value={formData.firstName}
                   onChange={handleChange}
                   placeholder="e.g. Nikumbh"
+                  maxLength={50}
                 />
                 <Input
                   label="Last Name"
@@ -172,6 +220,13 @@ const handleSubmit = (e) => {
                   value={formData.dob}
                   onChange={handleChange}
                   type="date"
+                  max={
+                    new Date(
+                      new Date().setFullYear(new Date().getFullYear() - 2),
+                    )
+                      .toISOString()
+                      .split("T")[0]
+                  }
                 />
                 <Select
                   label="Gender"
@@ -189,6 +244,7 @@ const handleSubmit = (e) => {
                   value={formData.email}
                   onChange={handleChange}
                   type="email"
+                  maxLength={100}
                   placeholder="student@example.com"
                 />
                 <Input
@@ -198,6 +254,8 @@ const handleSubmit = (e) => {
                   value={formData.phone}
                   onChange={handleChange}
                   type="tel"
+                  maxLength={10}
+                  pattern="[0-9]{10}"
                   placeholder="10-digit number"
                 />
               </div>
@@ -320,6 +378,8 @@ const handleSubmit = (e) => {
                   value={formData.parentPhone}
                   onChange={handleChange}
                   type="tel"
+                  maxLength={10}
+                  pattern="[0-9]{10}"
                   placeholder="10-digit number"
                 />
               </div>

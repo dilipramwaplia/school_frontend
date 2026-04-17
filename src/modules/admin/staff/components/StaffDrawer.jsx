@@ -93,9 +93,83 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
   const isReadOnly = mode === "view";
   const isSubmitting = createMutation.isPending || updateMutation.isPending;
 
+  const validateForm = () => {
+    const {
+      workEmail,
+      workPhone,
+      experience,
+      salary,
+      date_of_joining,
+      contact,
+    } = formData;
+
+    // 📧 Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(workEmail)) {
+      toast.error("Enter valid work email");
+      return false;
+    }
+
+    if (contact.personal_email && !emailRegex.test(contact.personal_email)) {
+      toast.error("Enter valid personal email");
+      return false;
+    }
+
+    // 📱 Phone validation
+    if (workPhone.length !== 10) {
+      toast.error("Work phone must be 10 digits");
+      return false;
+    }
+
+    if (contact.phone && contact.phone.length !== 10) {
+      toast.error("Personal phone must be 10 digits");
+      return false;
+    }
+
+    // 📅 Joining date (not future)
+    const today = new Date();
+    const joiningDate = new Date(date_of_joining);
+
+    if (joiningDate > today) {
+      toast.error("Joining date cannot be in the future");
+      return false;
+    }
+
+    // 🔢 Experience
+    if (experience && (Number(experience) < 0 || Number(experience) > 50)) {
+      toast.error("Experience must be between 0–50 years");
+      return false;
+    }
+
+    // 💰 Salary
+    if (salary && Number(salary) < 0) {
+      toast.error("Salary must be a positive number");
+      return false;
+    }
+
+    return true;
+  };
   const handleChange = (e, section = null) => {
     if (isReadOnly) return;
-    const { name, value } = e.target;
+
+    let { name, value } = e.target;
+
+    // 📱 Phone validation (only digits, max 10)
+    if (name === "workPhone" || name === "phone") {
+      value = value.replace(/\D/g, "");
+      if (value.length > 10) return;
+    }
+
+    // 🔢 Experience (only numbers, max 50)
+    if (name === "experience") {
+      value = value.replace(/\D/g, "");
+      if (Number(value) > 50) value = "50";
+    }
+
+    // 💰 Salary (only numbers)
+    if (name === "salary") {
+      value = value.replace(/\D/g, "");
+    }
 
     if (section === "contact") {
       setFormData((prev) => ({
@@ -105,10 +179,11 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
     } else {
       setFormData((prev) => {
         const newData = { ...prev, [name]: value };
-        // If changing role away from Teacher, clear subjects
+
         if (name === "roleId" && value !== teacherRoleId) {
           newData.subjects = [];
         }
+
         return newData;
       });
     }
@@ -133,6 +208,8 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (!validateForm()) return;
+
     const payload = {
       ...formData,
       workPhone: Number(formData.workPhone),
@@ -140,7 +217,6 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
       salary: Number(formData.salary),
     };
 
-    // Clean up empty subjects array if not a teacher
     if (payload.roleId !== teacherRoleId) {
       delete payload.subjects;
     }
@@ -228,6 +304,7 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
                     onChange={handleChange}
                     type="tel"
                     placeholder="10-digit number"
+                    maxLength={10}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -274,10 +351,11 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
                             type="button"
                             disabled={isReadOnly}
                             onClick={() => handleSubjectToggle(sub._id)}
-                            className={`px-3 py-1.5 rounded-lg text-[12px] font-medium border transition-colors ${isSelected
-                              ? "bg-primary text-white border-primary shadow-sm"
-                              : "bg-surface-page text-text-secondary border-border hover:border-primary/50 hover:text-text-primary"
-                              } ${isReadOnly ? "opacity-60 cursor-default" : "cursor-pointer"}`}
+                            className={`px-3 py-1.5 rounded-lg text-[12px] font-medium border transition-colors ${
+                              isSelected
+                                ? "bg-primary text-white border-primary shadow-sm"
+                                : "bg-surface-page text-text-secondary border-border hover:border-primary/50 hover:text-text-primary"
+                            } ${isReadOnly ? "opacity-60 cursor-default" : "cursor-pointer"}`}
                           >
                             {sub.name}
                           </button>
@@ -311,6 +389,11 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
                     value={formData.date_of_joining}
                     onChange={handleChange}
                     type="date"
+                    max={
+                      new Date(new Date().setFullYear(new Date().getFullYear()))
+                        .toISOString()
+                        .split("T")[0]
+                    }
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -380,6 +463,7 @@ function StaffDrawer({ isOpen, onClose, mode, staffId, roles }) {
                     value={formData.contact.phone}
                     onChange={(e) => handleChange(e, "contact")}
                     type="tel"
+                    maxLength={10}
                   />
                 </div>
                 <Input

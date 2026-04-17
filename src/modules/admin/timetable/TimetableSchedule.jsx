@@ -171,6 +171,7 @@ export default function TimetableSchedule() {
 
     // Rest of your render function remains the same...
     const renderTimetable = () => {
+        
         if (!timetableData?.data?.entries || timetableData.data.entries.length === 0) {
             return (
                 <div className="text-center py-8 text-gray-500">
@@ -179,7 +180,9 @@ export default function TimetableSchedule() {
             );
         }
 
-        const entries = timetableData.data.entries;
+       const entries = (timetableData.data.entries || []).filter(
+  (e) => e.periodId // 🚀 remove null periodId
+);
         const uniquePeriods = [...new Map(entries.map(entry => [entry.periodId?._id, entry.periodId])).values()];
         const sortedPeriods = uniquePeriods
             .filter(period => {
